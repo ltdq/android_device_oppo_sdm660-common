@@ -33,6 +33,6 @@ BOARD_KERNEL_PAGESIZE := 4096
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 androidboot.console=ttyMSM0 \
     earlycon=msm_serial_dm,0xc170000 androidboot.hardware=qcom \
-    service_locator.enable=1 swiotlb=1 firmware_class.path=/vendor/firmware_mnt/image
+    service_locator.enable=1 firmware_class.path=/vendor/firmware_mnt/image
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor

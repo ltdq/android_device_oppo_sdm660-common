@@ -2,7 +2,7 @@
 # Device                      Mount point            Type  Mount options                              fs_mgr flags
 /dev/block/by-name/system     /system                ext4  ro,barrier=1                               wait,first_stage_mount
 /dev/block/by-name/vendor     /vendor                ext4  ro,barrier=1                               wait,first_stage_mount
-/dev/block/by-name/logdump    /metadata              ext4  noatime,nosuid,nodev,discard               wait,check,formattable,first_stage_mount
+/dev/block/by-name/logdump    /metadata              ext4  noatime,nosuid,nodev,discard,data=journal,commit=1  wait,check,formattable,first_stage_mount
 /dev/block/by-name/userdata   /data                  f2fs  noatime,nosuid,nodev,discard               wait,check,formattable,latemount,quota,checkpoint=fs
 /dev/block/by-name/cache      /cache                 ext4  noatime,nosuid,nodev                       wait,check
 /dev/block/by-name/persist    /mnt/vendor/persist    ext4  noatime,nosuid,nodev                       wait,check

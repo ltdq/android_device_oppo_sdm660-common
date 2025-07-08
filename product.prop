@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
+# BPF
+ro.bpf.kver_override=5.10.239
+
 # Product identity
 import /product/etc/sku/${ro.boot.product.vendor.sku}.prop

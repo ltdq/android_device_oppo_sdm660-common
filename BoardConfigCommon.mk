@@ -31,8 +31,7 @@ BOARD_BOOTIMG_HEADER_VERSION := 1
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
-BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 androidboot.console=ttyMSM0 \
-    earlycon=msm_serial_dm,0xc170000 androidboot.hardware=qcom \
+BOARD_KERNEL_CMDLINE := androidboot.hardware=qcom \
     service_locator.enable=1 firmware_class.path=/vendor/firmware_mnt/image
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
@@ -70,6 +69,7 @@ TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 include device/qcom/sepolicy_vndr/legacy-um/SEPolicy.mk
 include device/lineage/sepolicy/qcom/sepolicy.mk
 include device/lineage/sepolicy/libion/sepolicy.mk
+include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 
 # VINTF
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest.xml

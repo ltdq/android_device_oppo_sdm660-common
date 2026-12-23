@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+
+COMMON_PATH := device/oppo/sdm660-common
+
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT_RUNTIME := kryo
+TARGET_2ND_ARCH := arm
+TARGET_2ND_ARCH_VARIANT := armv7-a-neon
+TARGET_2ND_CPU_ABI := armeabi-v7a
+TARGET_2ND_CPU_ABI2 := armeabi
+TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a73
+
+TARGET_BOARD_PLATFORM := sdm660
+TARGET_BOOTLOADER_BOARD_NAME := sdm660
+TARGET_NO_BOOTLOADER := true
+TARGET_SCREEN_DENSITY := 480
+TARGET_SCREEN_WIDTH := 1080
+
+# ColorOS packs the project DTBs after Image.gz in a v1 boot image.
+TARGET_KERNEL_SOURCE := kernel/oppo/sdm660
+TARGET_KERNEL_ARCH := arm64
+TARGET_KERNEL_VERSION := 4.19
+TARGET_KERNEL_CLANG_COMPILE := true
+TARGET_KERNEL_CONFIG := vendor/sdm660-perf_defconfig vendor/oppo/sdm660-common.config
+BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
+BOARD_BOOTIMG_HEADER_VERSION := 1
+BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 androidboot.console=ttyMSM0 \
+    earlycon=msm_serial_dm,0xc170000 androidboot.hardware=qcom \
+    service_locator.enable=1 swiotlb=1 firmware_class.path=/vendor/firmware_mnt/image
+
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor

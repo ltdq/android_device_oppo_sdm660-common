@@ -1,0 +1,12 @@
+#
+# Copyright (C) 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+service vendor.touch-hal /vendor/bin/hw/vendor.lineage.touch-service.sdm660
+    class hal
+    user system
+    group system input
+
+on post-fs-data
+    chown system system /sys/touchpanel/gesture_mask

@@ -7,3 +7,9 @@ ro.opengles.version=196610
 
 # Incremental FS
 ro.incremental.enable=true
+
+# Power
+vendor.powerhal.disp.idle_support=false
+vendor.powerhal.interaction.min=150
+vendor.powerhal.interaction.max=300
+vendor.powerhal.interaction.offset=0

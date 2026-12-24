@@ -20,6 +20,7 @@ namespace_imports = [
     'vendor/qcom/opensource/dataservices',
     'hardware/qcom/sm7250/gps',
     'hardware/qcom-caf/sdm660',
+    'hardware/qcom-caf/wlan',
     'device/oppo/sdm660-common',
 ]
 
@@ -57,6 +58,18 @@ def fixup_ril_identity_request(_ctx, _file, file_path, **_kwargs):
     ))
 
 
+def fixup_wlan_mac_order(_ctx, _file, file_path, **_kwargs):
+    # DMS 0x5c returns the WLAN address least significant byte first.
+    # Reverse the two validated chunks and store the halfword before the word.
+    patch_fields(file_path, (
+        (0x13594,
+         'ea2340b9eb4b40798800009008812d912900805281ffffd00981083902850891'
+         '0895089121400c91800080524a0000b90b010079',
+         'ea2340b9eb4b4079880000904a09c05a2900805281ffffd00901363902053691'
+         '6b05c05a21400c91800080524b0000794a2000b8'),
+    ))
+
+
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libwvhidl.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
@@ -71,6 +84,8 @@ blob_fixups: blob_fixups_user_type = {
         .call(fixup_dms_slot_request, need_tmp_dir=False),
     'vendor/lib64/libril-qc-hal-qmi.so': blob_fixup()
         .call(fixup_ril_identity_request, need_tmp_dir=False),
+    'vendor/bin/cnss-daemon': blob_fixup()
+        .call(fixup_wlan_mac_order, need_tmp_dir=False),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

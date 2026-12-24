@@ -49,3 +49,5 @@ genfscon sysfs /devices/platform/soc/0.qcom,oembackup_sharedmem/uio     u:object
 genfscon proc /oppoVersion/operatorName u:object_r:vendor_proc_oppo_rf:s0
 genfscon proc /oppoVersion/pcbVersion   u:object_r:vendor_proc_oppo_rf:s0
 genfscon sysfs /devices/platform/soc/c0c4000.sdhci/mmc_host/mmc0/mmc0:0001/serial u:object_r:vendor_sysfs_mmc_serial:s0
+
+genfscon proc /oppoVersion/modemType u:object_r:vendor_proc_oppo_project:s0

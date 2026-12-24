@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs-data
+    mkdir /dev/socket/wifihal 0770 wifi wifi
+    mkdir /data/vendor/wifi 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa 0770 wifi wifi
+    mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
+
+    # Select the board data before cnss-daemon starts. Keep persist intact.
+    exec - wifi wifi -- /vendor/bin/init.qcom.wifi.sh ${ro.boot.product.vendor.sku}
+    copy /vendor/etc/wifi/bdwlan_${vendor.wlan.bdf}.bin /data/vendor/wifi/bdwlan.bin
+    chown system wifi /data/vendor/wifi/bdwlan.bin
+    chmod 0640 /data/vendor/wifi/bdwlan.bin
+
+service cnss-daemon /vendor/bin/cnss-daemon -n -l
+    class late_start
+    user system
+    group system inet net_admin wifi
+    capabilities NET_ADMIN

@@ -3,6 +3,7 @@
 <resources>
     <bool name="config_supportDoubleTapWake">true</bool>
     <bool name="config_device_volte_available">true</bool>
+    <bool name="config_enableWifiDisplay">true</bool>
 
     <!-- HIDL fingerprint reader, convenience strength for keyguard use. -->
     <string-array name="config_biometric_sensors" translatable="false">

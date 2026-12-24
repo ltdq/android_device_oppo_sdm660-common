@@ -47,6 +47,17 @@ vendor/lib64/libqmi_common_so.so|d817b576a054dd91e8e4346d73e6d635d221bfde
 vendor/lib64/libqmi_csi.so|7e19c2266b7f63f3f9e69c039b1446acd460231b
 vendor/lib64/libqmi_encdec.so|a18bb21e5b9b53e3dc8dc45f6e7e65e32a467607
 
+# Audio - Both TFA9890 projects ship the same routes under different names
+vendor/etc/mixer_paths_16051.xml:vendor/etc/mixer_paths_17011.xml;EXTRACT_ONLY
+
+# Audio - ACDB for the 32-bit HAL
+vendor/lib/libacdb-fts.so|96db6fe2e443326705a37ac6e2e394f03144a386
+vendor/lib/libacdbloader.so|4d0743fe7f3eb1d2318feafc06363ffb527ca942
+vendor/lib/libacdbrtac.so|b6484ac64f20c4a0f605fb4901d33b8b27a95a74
+vendor/lib/libadiertac.so|b0a0ebc89be729e37fe34ceaa05f97a1bc9560a6
+vendor/lib/libaudcal.so|5361c538d20634221c317851c33b0842ced93fca
+vendor/lib/libdiag.so|9876344b865dfbefcc0ddd2bbbe66828bb1e7d8e
+
 # QSEE userspace
 vendor/bin/qseecomd|97eeb3f297d16e0364e73f8e78ccb7a07e70f093
 vendor/lib64/libGPreqcancel.so|b9efbc8623981e1249ad0a0f8964b2b655d2b334

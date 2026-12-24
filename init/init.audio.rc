@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# ACDB checks the numbered list before scanning a generic board directory.
+on init && property:ro.boot.product.vendor.sku=*
+    setprop persist.vendor.audio.calfile0 /vendor/etc/acdbdata/${ro.boot.product.vendor.sku}/Bluetooth_cal.acdb
+    setprop persist.vendor.audio.calfile1 /vendor/etc/acdbdata/${ro.boot.product.vendor.sku}/General_cal.acdb
+    setprop persist.vendor.audio.calfile2 /vendor/etc/acdbdata/${ro.boot.product.vendor.sku}/Global_cal.acdb
+    setprop persist.vendor.audio.calfile3 /vendor/etc/acdbdata/${ro.boot.product.vendor.sku}/Handset_cal.acdb
+    setprop persist.vendor.audio.calfile4 /vendor/etc/acdbdata/${ro.boot.product.vendor.sku}/Hdmi_cal.acdb
+    setprop persist.vendor.audio.calfile5 /vendor/etc/acdbdata/${ro.boot.product.vendor.sku}/Headset_cal.acdb
+    setprop persist.vendor.audio.calfile6 /vendor/etc/acdbdata/${ro.boot.product.vendor.sku}/Speaker_cal.acdb
+
+on init && property:ro.boot.product.vendor.sku=16051
+    setprop persist.vendor.audio.calfile7 /vendor/etc/acdbdata/16051/adsp_avs_config.acdb
+
+on post-fs-data
+    mkdir /data/vendor/audio 0770 audio audio
+    mkdir /data/vendor/audio/acdbdata 0770 media audio
+    mkdir /data/vendor/audio/acdbdata/delta 0770 media audio

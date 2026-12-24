@@ -27,10 +27,30 @@ PRODUCT_PACKAGES += \
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
+# Audio
+PRODUCT_PACKAGES += \
+    android.hardware.audio.service \
+    android.hardware.audio@7.1-impl \
+    android.hardware.audio.effect@7.0-impl \
+    audio.primary.sdm660 \
+    audio.r_submix.default \
+    audio.usb.default
+
+$(call inherit-product, frameworks/av/services/audiopolicy/audio_policy_config_vendor_1.mk)
+
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(COMMON_PATH)/init/init.audio.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.audio.rc
+
 # The product identity and CAF audio HAL both use ro.boot.product.vendor.sku.
 OPPO_SKUS := $(basename $(notdir $(wildcard $(DEVICE_PATH)/configs/sku/*.prop)))
 PRODUCT_COPY_FILES += $(foreach sku,$(OPPO_SKUS), \
-    $(DEVICE_PATH)/configs/sku/$(sku).prop:$(TARGET_COPY_OUT_PRODUCT)/etc/sku/$(sku).prop)
+    $(DEVICE_PATH)/configs/sku/$(sku).prop:$(TARGET_COPY_OUT_PRODUCT)/etc/sku/$(sku).prop \
+    $(COMMON_PATH)/configs/audio/audio_platform_info_intcodec.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(sku)/audio_platform_info_intcodec.xml \
+    hardware/qcom-caf/sdm660/audio/configs/sdm660/audio_output_policy.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(sku)/audio_output_policy.conf)
+
+PRODUCT_COPY_FILES += $(foreach sku,$(filter 16051 17011,$(OPPO_SKUS)), \
+    $(VENDOR_PATH)/proprietary/vendor/etc/mixer_paths_17011.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(sku)/mixer_paths_mtp.xml)
 
 # MDSS display HALs and Adreno 512
 PRODUCT_PACKAGES += \

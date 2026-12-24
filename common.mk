@@ -50,5 +50,15 @@ PRODUCT_COPY_FILES += $(foreach feature,opengles.aep vulkan.compute-0 vulkan.lev
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/init/init.dsp.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.dsp.rc
 
+# Keymaster and Gatekeeper
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper@1.0-impl \
+    android.hardware.gatekeeper@1.0-service \
+    android.hardware.keymaster@3.0-impl \
+    android.hardware.keymaster@3.0-service
+
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/init/init.tee.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tee.rc
+
 # Proprietary files
 $(call inherit-product-if-exists, $(VENDOR_PATH)/sdm660-common-vendor.mk)

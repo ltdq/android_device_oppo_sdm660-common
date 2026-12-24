@@ -10271,7 +10271,7 @@ int QCamera3HardwareInterface::processCaptureRequest(
                 property_get("persist.vendor.camera.vfe1.reservedrdi", value, "-1");
                 vfe1_reserved_rdi = atoi(value);
             }
-            if (vfe1_reserved_rdi < -1 && vfe1_reserved_rdi > 3)
+            if (vfe1_reserved_rdi < -1 || vfe1_reserved_rdi > 3)
                 vfe1_reserved_rdi = -1;
             ADD_SET_PARAM_ENTRY_TO_BATCH(params,
                     CAM_INTF_PARM_VFE1_RESERVED_RDI, vfe1_reserved_rdi);

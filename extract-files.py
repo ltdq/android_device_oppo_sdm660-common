@@ -18,6 +18,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'vendor/qcom/opensource/dataservices',
+    'hardware/qcom/sm7250/gps',
     'hardware/qcom-caf/sdm660',
     'device/oppo/sdm660-common',
 ]

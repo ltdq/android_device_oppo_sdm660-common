@@ -203,6 +203,9 @@ vendor/lib64/vendor.qti.imsrtpservice@3.0.so|460e589128fce0b0e83bb3c75aa32f7e1a9
 vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so|c6be436d0f66aafd5be3aa51431d4fc02c50971d
 vendor/lib64/libbtnv.so|0c74a43550b939b9496b03b3285fa950cf560c48
 
+# GNSS
+vendor/lib64/libloc_api_v02.so|8cf30c68e22ea12166a473df3b9b90cf8da411d4
+
 # Fingerprint - legacy notification interfaces
 vendor/lib64/android.frameworks.fingerprintservice@1.0.so
 vendor/lib64/vendor.oppo.hardware.commondcs@1.0.so

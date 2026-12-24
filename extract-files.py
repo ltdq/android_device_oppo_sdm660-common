@@ -37,6 +37,30 @@ def patch_fields(file_path, patches):
     path.write_bytes(data)
 
 
+def fixup_s5k2p7sq_pipeline_delay(_ctx, _file, file_path, **_kwargs):
+    # Match the sensor descriptor around the command and metadata delay.
+    patch_fields(file_path, [
+        (0x4264, '0100020001000000295c8f3f02000000713daa3f',
+                 '0100020002000000295c8f3f02000000713daa3f'),
+    ])
+
+
+def fixup_faceproc_missing_engine(_ctx, _file, file_path, **_kwargs):
+    # Use the existing Qualcomm wrapper for both frames and results
+    # when the optional secondary face detection engine is absent.
+    patches = (
+        (0x2bc88,
+         '80b594b00a4603461390129100201190139890f88408c007002810920f9307d1ffe7'
+         '139890f88c02012840f0be80ffe7',
+         'd0f820280ab95af04dbe80b594b0139012910022119290f88428d20708d190f88c22012a'
+         '40f0c18000bf00bf00bf00bf'),
+        (0x2a488,
+         '119890f88408c00700280d920c9370d0ffe7',
+         '1198d0f82018002973d090f88408c0076fd0'),
+    )
+    patch_fields(file_path, patches)
+
+
 def fixup_dms_slot_request(_ctx, _file, file_path, **_kwargs):
     # The modem expects an explicit slot TLV for DMS Get Device Serial Numbers.
     # Use the existing single-byte request descriptor (index 85).
@@ -80,6 +104,22 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so')
         .add_needed('libhidlbase_shim.so'),
+    'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
+        .replace_needed('liboppo_platform_hwi.so', 'liboppo_cam_props.so'),
+    'vendor/lib/libmmcamera_s5k2p7sq.so': blob_fixup()
+        .call(fixup_s5k2p7sq_pipeline_delay, need_tmp_dir=False),
+    'vendor/lib/libmmcamera_imglib.so': blob_fixup()
+        .call(fixup_faceproc_missing_engine, need_tmp_dir=False),
+    (
+        'vendor/lib/libmmcamera_pdaf.so',
+        'vendor/lib/libmmcamera_pdafcamif.so',
+        'vendor/lib/libmmcamera_tintless_bg_pca_algo.so',
+    ): blob_fixup()
+        .add_needed('liblog.so'),
+    'vendor/lib/libmmcamera_faceproc.so': blob_fixup()
+        .clear_symbol_version('__aeabi_memcpy')
+        .clear_symbol_version('__aeabi_memset')
+        .clear_symbol_version('__gnu_Unwind_Find_exidx'),
     'vendor/lib64/libqmiservices.so': blob_fixup()
         .call(fixup_dms_slot_request, need_tmp_dir=False),
     'vendor/lib64/libril-qc-hal-qmi.so': blob_fixup()

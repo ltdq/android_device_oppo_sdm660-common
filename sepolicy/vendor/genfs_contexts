@@ -38,3 +38,8 @@ genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.q
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.qcom,spmi:qcom,pm660@0:qcom,qpnp-smb2/power_supply/usb/ u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.qcom,spmi:qcom,pm660@0:qcom,qpnp-smb2/power_supply/usb/present u:object_r:sysfs_usb:s0
 genfscon proc /oppoVersion/prjVersion u:object_r:vendor_proc_oppo_project:s0
+
+genfscon proc /fp_id                             u:object_r:vendor_proc_fp_id:s0
+genfscon proc /touchpanel/finger_protect_result  u:object_r:vendor_proc_fp_protect:s0
+genfscon proc /touchpanel/finger_protect_trigger u:object_r:vendor_proc_fp_protect:s0
+genfscon sysfs /devices/platform/soc/soc:fpc_fpc1020 u:object_r:vendor_sysfs_fingerprint:s0

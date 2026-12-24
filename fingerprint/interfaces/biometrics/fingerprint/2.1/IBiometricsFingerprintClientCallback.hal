@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: Apache-2.0
+
+package vendor.oppo.hardware.biometrics.fingerprint@2.1;
+
+interface IBiometricsFingerprintClientCallback {
+    oneway onEnrollResult(uint64_t deviceId, uint32_t fid, uint32_t gid, uint32_t remaining);
+    oneway onAcquired(uint64_t deviceId, FingerprintAcquiredInfo info, int32_t vendorCode);
+    oneway onAuthenticated(uint64_t deviceId, uint32_t fid, uint32_t gid, vec<uint8_t> token);
+    oneway onError(uint64_t deviceId, FingerprintError error, int32_t vendorCode);
+    oneway onRemoved(uint64_t deviceId, uint32_t fid, uint32_t gid, uint32_t remaining);
+    oneway onEnumerate(uint64_t deviceId, uint32_t fid, uint32_t gid, uint32_t remaining);
+    oneway onTouchDown(uint64_t deviceId);
+    oneway onTouchUp(uint64_t deviceId);
+    oneway onMonitorEventTriggered(uint32_t type, string data);
+    oneway onImageInfoAcquired(uint32_t type, uint32_t quality, uint32_t score);
+    oneway onSyncTemplates(uint64_t deviceId, vec<uint32_t> ids, uint32_t gid);
+    oneway onEngineeringInfoUpdated(uint32_t length, vec<uint32_t> keys, vec<string> values);
+    oneway onFingerprintCmd(int32_t cmd, vec<int8_t> data, uint32_t length);
+    oneway onUIReady(uint64_t deviceId);
+};

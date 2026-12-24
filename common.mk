@@ -50,6 +50,13 @@ PRODUCT_COPY_FILES += $(foreach feature,opengles.aep vulkan.compute-0 vulkan.lev
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/init/init.dsp.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.dsp.rc
 
+# Fingerprint
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint@2.1-service.oppo
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
+
 # Health
 PRODUCT_PACKAGES += android.hardware.health-service.example
 PRODUCT_PACKAGES += android.hardware.health-service.example_recovery

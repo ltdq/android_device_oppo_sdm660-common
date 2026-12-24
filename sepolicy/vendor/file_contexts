@@ -13,3 +13,6 @@
 /dev/mmcblk0rpmb                                         u:object_r:vendor_rpmb_device:s0
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/ssd       u:object_r:vendor_ssd_block_device:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.sdm660    u:object_r:hal_usb_default_exec:s0
+/dev/goodix_fp u:object_r:vendor_goodix_fp_device:s0
+/(vendor|system/vendor)/bin/hw/vendor\.oppo\.hardware\.biometrics\.fingerprint@2\.1-service u:object_r:vendor_hal_fingerprint_oppo_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.oppo u:object_r:hal_fingerprint_default_exec:s0

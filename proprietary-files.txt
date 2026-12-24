@@ -63,3 +63,10 @@ vendor/lib64/libtime_genoff.so|8bb116ad297a5e4a94da2f10509509cb6e863a5f
 # Keymaster and Gatekeeper modules
 vendor/lib64/hw/gatekeeper.sdm660.so
 vendor/lib64/hw/keystore.sdm660.so
+
+# Thermal
+vendor/bin/thermal-engine|fe478f3ba50a819f58cc55dc1227bc0e37d30b14
+vendor/etc/thermal-engine.conf
+
+# Time
+vendor/bin/time_daemon|48401d7f85c87aa3e12ce7b4a969a50cbf59c293

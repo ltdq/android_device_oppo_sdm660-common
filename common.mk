@@ -52,6 +52,15 @@ PRODUCT_COPY_FILES += $(foreach sku,$(OPPO_SKUS), \
 PRODUCT_COPY_FILES += $(foreach sku,$(filter 16051 17011,$(OPPO_SKUS)), \
     $(VENDOR_PATH)/proprietary/vendor/etc/mixer_paths_17011.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(sku)/mixer_paths_mtp.xml)
 
+# Sound Trigger runs in the audio service.
+PRODUCT_PACKAGES += \
+    android.hardware.soundtrigger@2.3-impl \
+    sound_trigger.primary.sdm660
+
+PRODUCT_COPY_FILES += $(foreach sku,$(OPPO_SKUS), \
+    $(COMMON_PATH)/configs/audio/sound_trigger_mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(sku)/sound_trigger_mixer_paths.xml \
+    $(COMMON_PATH)/configs/audio/sound_trigger_platform_info.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(sku)/sound_trigger_platform_info.xml)
+
 # MDSS display HALs and Adreno 512
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage \

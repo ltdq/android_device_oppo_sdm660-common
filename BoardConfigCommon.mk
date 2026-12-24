@@ -59,6 +59,10 @@ BOARD_USES_METADATA_PARTITION := true
 TARGET_USES_LOGDUMP_AS_METADATA := true
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/init/fstab.qcom
 
+# Audio
+BOARD_SUPPORTS_OPENSOURCE_STHAL := true
+BOARD_SUPPORTS_SOUND_TRIGGER := true
+
 # Properties
 VENDOR_SECURITY_PATCH := 2023-03-01
 TARGET_PRODUCT_PROP += $(COMMON_PATH)/product.prop
@@ -74,6 +78,7 @@ include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 # VINTF
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_audio.xml
+DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_soundtrigger.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_tee.xml
 
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \

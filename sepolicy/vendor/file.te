@@ -1,3 +1,5 @@
 type vendor_sysfs_touch_gestures, fs_type, sysfs_type;
 type vendor_sysfs_double_tap, fs_type, sysfs_type;
 type vendor_proc_sched_migration, fs_type, proc_type;
+
+type vendor_proc_oppo_project, fs_type, proc_type;

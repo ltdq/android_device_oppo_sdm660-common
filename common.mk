@@ -84,6 +84,18 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/init/init.power.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.power.rc
 
+# Sensors
+PRODUCT_PACKAGES += \
+    android.hardware.sensors-service.multihal \
+    android.hardware.sensors@2.0-subhal-impl-1.0:64
+
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
+    $(COMMON_PATH)/init/init.sensors.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.sensors.rc
+
+PRODUCT_COPY_FILES += $(foreach sensor,accelerometer compass gyroscope light proximity stepcounter stepdetector, \
+    frameworks/native/data/etc/android.hardware.sensor.$(sensor).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.$(sensor).xml)
+
 # Thermal
 PRODUCT_PACKAGES += android.hardware.thermal-service.qti
 

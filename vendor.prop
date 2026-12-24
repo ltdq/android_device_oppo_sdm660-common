@@ -13,3 +13,9 @@ vendor.powerhal.disp.idle_support=false
 vendor.powerhal.interaction.min=150
 vendor.powerhal.interaction.max=300
 vendor.powerhal.interaction.offset=0
+
+# Qualcomm sensor fusion and motion detection
+ro.vendor.sensors.dev_ori=true
+ro.vendor.sensors.mot_detect=true
+ro.vendor.sensors.pmd=true
+ro.vendor.sensors.sta_detect=true

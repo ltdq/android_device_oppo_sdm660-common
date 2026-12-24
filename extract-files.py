@@ -21,6 +21,8 @@ namespace_imports = [
 
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/lib64/libwvhidl.so': blob_fixup()
+        .add_needed('libcrypto_shim.so'),
     (
         'vendor/lib64/android.frameworks.fingerprintservice@1.0.so',
         'vendor/lib64/vendor.oppo.hardware.commondcs@1.0.so',

@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "android.hardware.usb-service.sdm660",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["usb.rc"],
+    vintf_fragments: ["usb.xml"],
+    srcs: ["service.cpp"],
+    shared_libs: [
+        "android.hardware.usb-V4-ndk",
+        "libbinder_ndk",
+        "libcutils",
+        "liblog",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}

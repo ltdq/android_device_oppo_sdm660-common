@@ -1,0 +1,5 @@
+service vendor.usb-hal /vendor/bin/hw/android.hardware.usb-service.sdm660
+    interface aidl android.hardware.usb.IUsb/default
+    class hal
+    user system
+    group system

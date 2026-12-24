@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs-data
+    mkdir /data/vendor/camera 0770 camera camera

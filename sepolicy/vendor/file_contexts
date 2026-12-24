@@ -12,6 +12,11 @@
 /vendor/firmware_mnt(/.*)?                                u:object_r:vendor_firmware_file:s0
 /dev/mmcblk0rpmb                                         u:object_r:vendor_rpmb_device:s0
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/ssd       u:object_r:vendor_ssd_block_device:s0
+/mnt/vendor/persist/camera(/.*)?                  u:object_r:vendor_persist_camera_file:s0
+/mnt/vendor/persist/dual_camera_calibration(/.*)? u:object_r:vendor_persist_camera_calibration_file:s0
+/sys/devices/platform/soc/ca00000\.qcom,msm-cam/video4linux/video[0-9]+/name  u:object_r:vendor_sysfs_jpeg:s0
+/sys/devices/platform/soc/caa0000\.qcom,jpeg/video4linux/video[0-9]+/name    u:object_r:vendor_sysfs_jpeg:s0
+/sys/devices/platform/soc/ca0c000\.qcom,cci/ca0c000\.qcom,cci:qcom,camera@[0-2]/video4linux/video[0-9]+/wakeup[0-9]+(/.*)? u:object_r:sysfs_wakeup:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.sdm660    u:object_r:hal_usb_default_exec:s0
 
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/fsc        u:object_r:vendor_modem_efs_partition_device:s0

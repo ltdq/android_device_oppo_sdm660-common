@@ -17,6 +17,10 @@ vendor.powerhal.interaction.min=150
 vendor.powerhal.interaction.max=300
 vendor.powerhal.interaction.offset=0
 
+# Camera
+persist.vendor.camera.expose.aux=1
+persist.vendor.camera.preview.ubwc=0
+
 # Qualcomm sensor fusion and motion detection
 ro.vendor.sensors.dev_ori=true
 ro.vendor.sensors.mot_detect=true

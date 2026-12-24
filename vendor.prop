@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 
+# Audio
+vendor.audio.feature.multi_voice_session.enable=true
+
 # Graphics
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno

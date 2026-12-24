@@ -4,6 +4,9 @@ firmware_directories /vendor/firmware_mnt/image/
 
 /dev/ion                  0664 system system
 /dev/kgsl-3d0             0666 system system
+/dev/msm_audio_cal        0660 system audio
+/dev/msm_rtac             0660 system audio
+/dev/avtimer              0660 system audio
 /dev/qseecom              0660 system drmrpc
 
 /dev/adsprpc-smd          0664 system system

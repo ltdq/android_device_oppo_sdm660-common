@@ -93,6 +93,19 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += $(foreach feature,cdma gsm, \
     frameworks/native/data/etc/android.hardware.telephony.$(feature).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.$(feature).xml)
 
+# IMS
+PRODUCT_PACKAGES += \
+    ims-ext-common \
+    ims_ext_common.xml \
+    qti-telephony-hidl-wrapper \
+    qti-telephony-utils \
+    qti_telephony_hidl_wrapper.xml \
+    qti_telephony_utils.xml
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
+    $(COMMON_PATH)/configs/permissions/privapp-permissions-ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-ims.xml
+
 # MDSS display HALs and Adreno 512
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage \

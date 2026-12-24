@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs
+    mkdir /mnt/vendor/persist/sensors 0770 system system
+    chown system system /mnt/vendor/persist/sensors/sns.reg
+    chown system system /mnt/vendor/persist/sensors/sensors_settings
+    chmod 0664 /mnt/vendor/persist/sensors/sensors_settings
+    start vendor.sensors.qti
+
+service vendor.sensors.qti /vendor/bin/sensors.qti
+    class core
+    user system
+    group system
+    disabled

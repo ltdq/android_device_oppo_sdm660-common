@@ -15,6 +15,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'hardware/qcom-caf/sdm660',
     'device/oppo/sdm660-common',
 ]
 

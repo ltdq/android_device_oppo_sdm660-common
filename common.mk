@@ -32,5 +32,19 @@ OPPO_SKUS := $(basename $(notdir $(wildcard $(DEVICE_PATH)/configs/sku/*.prop)))
 PRODUCT_COPY_FILES += $(foreach sku,$(OPPO_SKUS), \
     $(DEVICE_PATH)/configs/sku/$(sku).prop:$(TARGET_COPY_OUT_PRODUCT)/etc/sku/$(sku).prop)
 
+# MDSS display HALs and Adreno 512
+PRODUCT_PACKAGES += \
+    android.hardware.light-service.lineage \
+    android.hardware.graphics.composer@2.1-service \
+    android.hardware.graphics.mapper@3.0-impl-qti-display \
+    android.hardware.graphics.mapper@4.0-impl-qti-display \
+    gralloc.sdm660 \
+    hwcomposer.qcom \
+    vendor.qti.hardware.display.allocator-service \
+    vendor.qti.hardware.memtrack-service
+
+PRODUCT_COPY_FILES += $(foreach feature,opengles.aep vulkan.compute-0 vulkan.level-0 vulkan.version-1_1,\
+    frameworks/native/data/etc/android.hardware.$(feature).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.$(feature).xml)
+
 # Proprietary files
 $(call inherit-product-if-exists, $(VENDOR_PATH)/sdm660-common-vendor.mk)

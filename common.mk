@@ -26,3 +26,8 @@ PRODUCT_PACKAGES += \
 
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
+
+# The product identity and CAF audio HAL both use ro.boot.product.vendor.sku.
+OPPO_SKUS := $(basename $(notdir $(wildcard $(DEVICE_PATH)/configs/sku/*.prop)))
+PRODUCT_COPY_FILES += $(foreach sku,$(OPPO_SKUS), \
+    $(DEVICE_PATH)/configs/sku/$(sku).prop:$(TARGET_COPY_OUT_PRODUCT)/etc/sku/$(sku).prop)

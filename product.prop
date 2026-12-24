@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# Product identity
+import /product/etc/sku/${ro.boot.product.vendor.sku}.prop

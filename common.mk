@@ -46,5 +46,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += $(foreach feature,opengles.aep vulkan.compute-0 vulkan.level-0 vulkan.version-1_1,\
     frameworks/native/data/etc/android.hardware.$(feature).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.$(feature).xml)
 
+# DSP
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/init/init.dsp.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.dsp.rc
+
 # Proprietary files
 $(call inherit-product-if-exists, $(VENDOR_PATH)/sdm660-common-vendor.mk)

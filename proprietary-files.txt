@@ -88,6 +88,10 @@ vendor/lib64/libsensor1.so|9438649176e37dfa406f4d4858ad31441ad4c3aa
 vendor/lib64/libsensor_reg.so|c09110fd11f384040c31b7fd5c2b187aa901168c
 vendor/lib64/sensors.ssc.so:vendor/lib64/hw/sensors.ssc.so;SYMLINK=vendor/lib64/hw/sensors.sdm660.so|6934f0fd9e5e74356d9f18af0cbaa28164e697f6
 
+# Bluetooth
+vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so|c6be436d0f66aafd5be3aa51431d4fc02c50971d
+vendor/lib64/libbtnv.so|0c74a43550b939b9496b03b3285fa950cf560c48
+
 # Fingerprint - legacy notification interfaces
 vendor/lib64/android.frameworks.fingerprintservice@1.0.so
 vendor/lib64/vendor.oppo.hardware.commondcs@1.0.so

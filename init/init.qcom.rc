@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
+import /vendor/etc/init/hw/init.qcom.usb.rc
+
 on fs
     mkdir /mnt/vendor/persist 0771 system system
     mount_all /vendor/etc/fstab.qcom --early

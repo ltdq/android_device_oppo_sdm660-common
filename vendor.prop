@@ -23,6 +23,12 @@ ro.vendor.sensors.mot_detect=true
 ro.vendor.sensors.pmd=true
 ro.vendor.sensors.sta_detect=true
 
+# Cellular
+persist.vendor.radio.apm_sim_not_pwdn=1
+persist.vendor.radio.custom_ecc=1
+persist.vendor.radio.sib16_support=1
+ro.vendor.use_data_netmgrd=true
+
 # Bluetooth
 persist.vendor.qcom.bluetooth.soc=cherokee
 bluetooth.profile.a2dp.source.enabled=true

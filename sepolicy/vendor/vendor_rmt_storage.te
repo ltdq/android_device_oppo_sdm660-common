@@ -1,0 +1,5 @@
+# The modem selects its RF configuration using the board and eMMC identifiers.
+allow vendor_rmt_storage { vendor_proc_oppo_project vendor_proc_oppo_rf vendor_sysfs_mmc_serial }:file { open read };
+
+# Only the PCBA identifier is read from reserve4. NV backups use the EFS labels.
+allow vendor_rmt_storage vendor_oppo_pcba_block_device:blk_file { open read };

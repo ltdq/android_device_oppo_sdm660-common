@@ -79,6 +79,7 @@ include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_audio.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_bluetooth.xml
+DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_radio.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_soundtrigger.xml
 DEVICE_MANIFEST_FILE += $(COMMON_PATH)/configs/vintf/manifest_tee.xml
 

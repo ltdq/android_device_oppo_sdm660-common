@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "rfsa_daemon",
+    vendor: true,
+    srcs: ["rfsa_svc.c"],
+    shared_libs: ["liblog"],
+    init_rc: ["vendor.oppo.rfsa.rc"],
+}

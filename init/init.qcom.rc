@@ -8,6 +8,7 @@ on fs
 
 on post-fs
     restorecon_recursive /mnt/vendor/persist
+    write /dev/ipa 1
 
 on late-fs
     mount_all /vendor/etc/fstab.qcom --late

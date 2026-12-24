@@ -13,6 +13,23 @@
 /dev/mmcblk0rpmb                                         u:object_r:vendor_rpmb_device:s0
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/ssd       u:object_r:vendor_ssd_block_device:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.sdm660    u:object_r:hal_usb_default_exec:s0
+
+/dev/block/platform/soc/c0c4000\.sdhci/by-name/fsc        u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/c0c4000\.sdhci/by-name/fsg        u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/c0c4000\.sdhci/by-name/modemst[12] u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/c0c4000\.sdhci/by-name/oppodycnvbk u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/c0c4000\.sdhci/by-name/oppostanvbk u:object_r:vendor_modem_efs_partition_device:s0
+/dev/block/platform/soc/c0c4000\.sdhci/by-name/reserve4    u:object_r:vendor_oppo_pcba_block_device:s0
+/vendor/bin/rfsa_daemon                                    u:object_r:vendor_rfsa_daemon_exec:s0
+/vendor/bin/init\.radio\.sh                                u:object_r:vendor_qti_init_shell_exec:s0
+
+# Subsystem IDs are assigned in probe order.
+/sys/devices/platform/soc/4080000\.qcom,mss/subsys[0-9]+/name      u:object_r:vendor_sysfs_ssr:s0
+/sys/devices/platform/soc/cce0000\.qcom,venus/subsys[0-9]+/name    u:object_r:vendor_sysfs_ssr:s0
+/sys/devices/platform/soc/15700000\.qcom,lpass/subsys[0-9]+/name   u:object_r:vendor_sysfs_ssr:s0
+/sys/devices/platform/soc/1a300000\.qcom,turing/subsys[0-9]+/name  u:object_r:vendor_sysfs_ssr:s0
+/sys/devices/platform/soc/soc:qcom,kgsl-hyp/subsys[0-9]+/name      u:object_r:vendor_sysfs_ssr:s0
+
 /dev/goodix_fp u:object_r:vendor_goodix_fp_device:s0
 /(vendor|system/vendor)/bin/hw/vendor\.oppo\.hardware\.biometrics\.fingerprint@2\.1-service u:object_r:vendor_hal_fingerprint_oppo_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service\.oppo u:object_r:hal_fingerprint_default_exec:s0

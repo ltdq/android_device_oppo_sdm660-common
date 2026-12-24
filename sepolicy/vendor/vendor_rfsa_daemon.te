@@ -1,0 +1,9 @@
+type vendor_rfsa_daemon, domain;
+type vendor_rfsa_daemon_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_rfsa_daemon)
+
+# RFSA reports the UIO buffer addresses to the modem over QRTR.
+allow vendor_rfsa_daemon self:qipcrtr_socket create_socket_perms_no_ioctl;
+r_dir_file(vendor_rfsa_daemon, sysfs_uio)
+r_dir_file(vendor_rfsa_daemon, vendor_sysfs_uio_file)

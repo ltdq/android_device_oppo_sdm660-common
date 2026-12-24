@@ -64,6 +64,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/init/init.tee.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.tee.rc
 
+# Thermal
+PRODUCT_PACKAGES += android.hardware.thermal-service.qti
+
 # Micro-USB port status
 PRODUCT_PACKAGES += android.hardware.usb-service.sdm660
 

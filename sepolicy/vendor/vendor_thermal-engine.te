@@ -1,0 +1,2 @@
+# The charge mitigation control has its own battery supply label.
+allow vendor_thermal-engine sysfs_batteryinfo:dir search;

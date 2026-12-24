@@ -95,3 +95,7 @@ vendor/lib64/libbtnv.so|0c74a43550b939b9496b03b3285fa950cf560c48
 # Fingerprint - legacy notification interfaces
 vendor/lib64/android.frameworks.fingerprintservice@1.0.so
 vendor/lib64/vendor.oppo.hardware.commondcs@1.0.so
+
+# DRM
+vendor/bin/hw/android.hardware.drm@1.3-service.widevine|2158f47423c723a9da29bb81bb16987a1e715c21
+vendor/lib64/libwvhidl.so|acf4870a0b10af74a40a4c6180f2c10a1706ddbd|513593d421e18b4d33c575fa84d967206f8feb4a

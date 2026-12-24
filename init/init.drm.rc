@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on post-fs-data
+    mkdir /data/vendor/mediadrm 0770 media mediadrm
+
+service vendor.drm-widevine /vendor/bin/hw/android.hardware.drm@1.3-service.widevine
+    class hal
+    user media
+    group media mediadrm drmrpc system
+    ioprio rt 4
+    task_profiles ProcessCapacityHigh

@@ -73,6 +73,26 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
     frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml
 
+# Cellular
+PRODUCT_PACKAGES += \
+    IPACM_cfg.xml \
+    ipacm \
+    QtiTelephonyCompat \
+    rfsa_daemon \
+    vndservicemanager
+
+# The integrated modem and DSPs use the MSM layout.
+PRODUCT_PACKAGES += $(foreach proc,adsp cdsp mpss slpi, \
+    $(foreach link,hlos ramdumps readonly_firmware readonly_vendor_firmware readwrite shared, \
+        rfs_msm_$(proc)_$(link)_symlink))
+
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/init/init.radio.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.radio.rc \
+    $(COMMON_PATH)/init/init.radio.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.radio.sh
+
+PRODUCT_COPY_FILES += $(foreach feature,cdma gsm, \
+    frameworks/native/data/etc/android.hardware.telephony.$(feature).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.$(feature).xml)
+
 # MDSS display HALs and Adreno 512
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage \

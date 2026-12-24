@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+
+service vendor.oppo.rfsa /vendor/bin/rfsa_daemon
+    class core
+    user system
+    group system

@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from pathlib import Path
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -15,9 +17,43 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'vendor/qcom/opensource/dataservices',
     'hardware/qcom-caf/sdm660',
     'device/oppo/sdm660-common',
 ]
+
+
+def patch_fields(file_path, patches):
+    path = Path(file_path)
+    data = bytearray(path.read_bytes())
+    for offset, original, fixed in patches:
+        before, after = bytes.fromhex(original), bytes.fromhex(fixed)
+        field = data[offset:offset + len(before)]
+        if len(before) != len(after) or field not in (before, after):
+            raise ValueError(f'Unexpected binary layout in {path.name} at {offset:#x}')
+        data[offset:offset + len(after)] = after
+    path.write_bytes(data)
+
+
+def fixup_dms_slot_request(_ctx, _file, file_path, **_kwargs):
+    # The modem expects an explicit slot TLV for DMS Get Device Serial Numbers.
+    # Use the existing single-byte request descriptor (index 85).
+    patch_fields(file_path, (
+        (0xb714, '11000000', '55000400'),
+    ))
+
+
+def fixup_ril_identity_request(_ctx, _file, file_path, **_kwargs):
+    # DMS 0x25 takes the one-based QCRIL instance as its request byte.
+    # In qcril_qmi_nas_dms_request_device_identity, reuse the dead spill
+    # of the memset return at sp+0x168. Keep the original synchronous call.
+    patch_fields(file_path, (
+        (0xfc50a8,
+         'eb7701b9957435948b008052e0b700f9e0030b2a4d7f3594'
+         'a1048052e2031faa06a68e52e3c741b9e4bf40f9e57741b9',
+         '967435942534eb9708040011e8a30539800080524d7f3594'
+         'a1048052e2a3059106a68e5223008052e4bf40f9052e8052'),
+    ))
 
 
 blob_fixups: blob_fixups_user_type = {
@@ -30,6 +66,10 @@ blob_fixups: blob_fixups_user_type = {
         .remove_needed('libhidltransport.so')
         .remove_needed('libhwbinder.so')
         .add_needed('libhidlbase_shim.so'),
+    'vendor/lib64/libqmiservices.so': blob_fixup()
+        .call(fixup_dms_slot_request, need_tmp_dir=False),
+    'vendor/lib64/libril-qc-hal-qmi.so': blob_fixup()
+        .call(fixup_ril_identity_request, need_tmp_dir=False),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

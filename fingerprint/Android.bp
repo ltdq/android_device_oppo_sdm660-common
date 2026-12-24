@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_binary {
+    name: "android.hardware.biometrics.fingerprint@2.1-service.oppo",
+    defaults: ["hidl_defaults"],
+    vendor: true,
+    relative_install_path: "hw",
+    srcs: ["service.cpp"],
+    init_rc: ["fingerprint.rc"],
+    vintf_fragments: ["fingerprint.xml"],
+    shared_libs: [
+        "android.hardware.biometrics.fingerprint@2.1",
+        "libhidlbase",
+        "libutils",
+        "vendor.oppo.hardware.biometrics.fingerprint@2.1",
+    ],
+}

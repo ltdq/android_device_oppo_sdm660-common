@@ -3,3 +3,7 @@ type vendor_sysfs_double_tap, fs_type, sysfs_type;
 type vendor_proc_sched_migration, fs_type, proc_type;
 
 type vendor_proc_oppo_project, fs_type, proc_type;
+
+type vendor_proc_fp_id, fs_type, proc_type;
+type vendor_proc_fp_protect, fs_type, proc_type;
+type vendor_goodix_fp_device, dev_type;

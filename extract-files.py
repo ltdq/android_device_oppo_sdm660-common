@@ -21,6 +21,13 @@ namespace_imports = [
 
 
 blob_fixups: blob_fixups_user_type = {
+    (
+        'vendor/lib64/android.frameworks.fingerprintservice@1.0.so',
+        'vendor/lib64/vendor.oppo.hardware.commondcs@1.0.so',
+    ): blob_fixup()
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so')
+        .add_needed('libhidlbase_shim.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

@@ -1,0 +1,20 @@
+type vendor_hal_fingerprint_oppo, domain;
+type vendor_hal_fingerprint_oppo_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_hal_fingerprint_oppo)
+hal_server_domain(vendor_hal_fingerprint_oppo, hal_fingerprint)
+
+binder_call(hal_fingerprint_default, vendor_hal_fingerprint_oppo)
+binder_call(vendor_hal_fingerprint_oppo, hal_fingerprint_default)
+
+# The bridge uses the bound sensor to select its enumeration protocol.
+allow hal_fingerprint_default vendor_goodix_fp_device:chr_file getattr;
+
+allow vendor_hal_fingerprint_oppo tee_device:chr_file rw_file_perms;
+allow vendor_hal_fingerprint_oppo ion_device:chr_file rw_file_perms;
+allow vendor_hal_fingerprint_oppo vendor_proc_fp_id:file r_file_perms;
+allow vendor_hal_fingerprint_oppo vendor_proc_fp_protect:file rw_file_perms;
+allow vendor_hal_fingerprint_oppo vendor_goodix_fp_device:chr_file rw_file_perms;
+allow vendor_hal_fingerprint_oppo self:netlink_socket create_socket_perms_no_ioctl;
+allow vendor_hal_fingerprint_oppo vendor_sysfs_fingerprint:dir r_dir_perms;
+allow vendor_hal_fingerprint_oppo vendor_sysfs_fingerprint:file rw_file_perms;
+r_dir_file(vendor_hal_fingerprint_oppo, vendor_firmware_file)

@@ -1,0 +1,2 @@
+# The Goodix trusted application creates gf_data under the user's fpdata.
+allow tee fingerprint_vendor_data_file:dir create;

@@ -10,3 +10,7 @@ firmware_directories /vendor/firmware_mnt/image/
 /dev/adsprpc-smd-secure   0644 system system
 /dev/sensors              0660 system system
 /dev/subsys_*             0640 system system
+/sys/bus/platform/devices/soc:fpc_fpc1020 irq              0600 system system
+/sys/bus/platform/devices/soc:fpc_fpc1020 irq_enable       0200 system system
+/sys/bus/platform/devices/soc:fpc_fpc1020 wakelock_enable  0200 system system
+/dev/goodix_fp                                           0660 system system

@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: Apache-2.0
+
+package vendor.oppo.hardware.biometrics.fingerprint@2.1;
+
+import IBiometricsFingerprintClientCallback;
+
+// This order is the transaction ABI of the shipping vendor service.
+interface IBiometricsFingerprint {
+    setNotify(IBiometricsFingerprintClientCallback callback) generates (uint64_t deviceId);
+    preEnroll() generates (uint64_t challenge);
+    enroll(uint8_t[69] hat, uint32_t gid, uint32_t timeoutSec) generates (RequestStatus status);
+    postEnroll() generates (RequestStatus status);
+    getAuthenticatorId() generates (uint64_t id);
+    cancel() generates (RequestStatus status);
+    enumerate() generates (RequestStatus status);
+    remove(uint32_t gid, uint32_t fid) generates (RequestStatus status);
+    setActiveGroup(uint32_t gid, string path) generates (RequestStatus status);
+    authenticate(uint64_t operationId, uint32_t gid) generates (RequestStatus status);
+    authenticateAsType(uint64_t operationId, uint32_t gid, FingerprintAuthType type)
+        generates (RequestStatus status);
+    cleanUp() generates (RequestStatus status);
+    pauseEnroll() generates (RequestStatus status);
+    continueEnroll() generates (RequestStatus status);
+    setTouchEventListener() generates (RequestStatus status);
+    dynamicallyConfigLog(uint32_t enabled) generates (RequestStatus status);
+    pauseIdentify() generates (RequestStatus status);
+    continueIdentify() generates (RequestStatus status);
+    getAlikeyStatus() generates (RequestStatus status);
+    getEnrollmentTotalTimes() generates (RequestStatus status);
+    setScreenState(FingerprintScreenState state) generates (RequestStatus status);
+    getEngineeringInfo(uint32_t type) generates (RequestStatus status);
+    touchDown() generates (RequestStatus status);
+    touchUp() generates (RequestStatus status);
+    sendFingerprintCmd(int32_t cmd, vec<int8_t> data) generates (RequestStatus status);
+};

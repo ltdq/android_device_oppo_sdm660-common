@@ -1,0 +1,26 @@
+{
+    global:
+        pp_buf_mgr_open;
+        pp_buf_mgr_close;
+        pp_buf_mgr_get_buf;
+        pp_buf_mgr_get_buf_info;
+        pp_buf_mgr_get_vaddr;
+        pp_buf_mgr_put_buf;
+        pp_buf_mgr_buf_done;
+        pp_buf_mgr_cacheops;
+        pp_buf_mgr_get_buf_handle;
+        pp_native_buf_mgr_init;
+        pp_native_buf_mgr_deinit;
+        pp_native_buf_mgr_find_queue;
+        pp_native_buf_mgr_free_queue;
+        pp_native_buf_mgr_allocate_buff;
+        pp_native_buf_mgr_free_buff;
+        pp_native_manager_get_bufs;
+        pp_native_manager_put_buf;
+        pp_native_buf_manage_get_buf_info;
+        pp_native_buf_mgr_cacheops;
+        pp_init_native_buffer;
+        pp_deinit_native_buf;
+    local:
+        *;
+};

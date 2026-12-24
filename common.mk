@@ -26,6 +26,7 @@ PRODUCT_PACKAGES += \
 
 # ION
 $(call soong_config_set_bool,libion,legacy_impl,true)
+PRODUCT_PACKAGES += libion.vendor:32 libion.vendor:64
 
 # Audio
 PRODUCT_PACKAGES += \

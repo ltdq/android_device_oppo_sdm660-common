@@ -457,22 +457,8 @@ int iface_reserve_sink_port(iface_t *iface, iface_port_t *reserving_sink_port,
     session->security_mode = NON_SECURE_MODE;
   }
   else if (stream_info->is_secure == SECURE) {
-    if (stream_info->secure_mode == SECURE_SLAVE) {
-#ifdef SECURE_SLAVE_MODE
-        session->security_mode = SECURE_SLAVE_MODE;
-    }
-#else
-        CDBG_ERROR("Invalid secure mode %d set!\n");
-        goto error;
-    }
-#endif
-    else if (stream_info->secure_mode == SECURE_MASTER) {
-        session->security_mode = SECURE_MODE;
-    }
+    session->security_mode = SECURE_MODE;
   }
-  CDBG_HIGH("%s: stream type %d is_secure %d secure_mode %d "
-    "session->security mode %d\n", __func__, stream_info->stream_type,
-    stream_info->is_secure, stream_info->secure_mode, session->security_mode);
 
   if (stream_info->stream_type == CAM_STREAM_TYPE_PARM ) {
     session->session_streams_identity = stream_id;
@@ -875,11 +861,10 @@ int iface_set_session_data(iface_t *iface, uint32_t session_id,
     return -1;
   }
 
-  session->max_apply_delay = session_data->max_pipeline_frame_applying_delay;
-  session->max_reporting_delay =
-      session_data->max_pipeline_meta_reporting_delay;
-
-  session->zzhdr_hw_available = session_data->zzhdr_hw_available;
+  const struct r11_session_data *data = (const void *)session_data;
+  session->max_apply_delay = data->apply_delay;
+  session->max_reporting_delay = data->reporting_delay;
+  session->zzhdr_hw_available = data->zzhdr_available;
   return 0;
 
 }
@@ -3042,11 +3027,17 @@ int iface_set_hal_param(iface_t *iface, iface_port_t *iface_sink_port,
     break;
 
   case CAM_INTF_PARM_VT:
-  case CAM_INTF_META_USE_AV_TIMER: {
     rc = iface_util_set_vt(iface, session->session_id,
       (int32_t *)param->parm_data);
-  }
     break;
+  case CAM_INTF_META_USE_AV_TIMER: {
+    // C.19 sends the AV timer flag as a single byte.
+    if (!param->parm_data)
+      return -EINVAL;
+    int32_t enabled = *(const uint8_t *)param->parm_data;
+    rc = iface_util_set_vt(iface, session->session_id, &enabled);
+    break;
+  }
   case CAM_INTF_META_STREAM_INFO:{
     rc = iface_util_handle_meta_stream_info(iface, session->session_id, stream_id,
        (cam_stream_size_info_t *)param->parm_data);
@@ -3079,12 +3070,6 @@ int iface_set_hal_param(iface_t *iface, iface_port_t *iface_sink_port,
   case CAM_INTF_PARM_ADV_CAPTURE_MODE: {
     rc = iface_util_handle_adv_capturemode(iface, session->session_id,
       (uint32_t*)param->parm_data);
-    break;
-  }
-
-  case CAM_INTF_PARM_VFE1_RESERVED_RDI: {
-    iface->vfe1_reserved_rdi = *((int*)param->parm_data);
-    rc = 0;
     break;
   }
 
@@ -3203,10 +3188,8 @@ static int iface_store_hal_param(iface_t *iface, iface_port_t *iface_sink_port,
 static int iface_restore_hal_param(iface_t *iface, iface_session_t *session,
   mct_queue_t *parm_q, pthread_mutex_t *parm_q_lock, uint32_t frame_id)
 {
-  iface_frame_ctrl_data_t *frame_ctrl_data = NULL, *temp = NULL;
+  iface_frame_ctrl_data_t *frame_ctrl_data;
   int rc = 0;
-  iface_axi_hw_t  *axi_hw = NULL;
-  uint32_t drop_reconfig;
 
   if (!iface || !session || !parm_q || !parm_q_lock) {
     CDBG_ERROR("%s:%d failed %p %p %p %p\n", __func__, __LINE__, iface, session,
@@ -3215,10 +3198,7 @@ static int iface_restore_hal_param(iface_t *iface, iface_session_t *session,
   }
   while (1) {
     pthread_mutex_lock(parm_q_lock);
-    frame_ctrl_data = mct_queue_look_at_head(parm_q);
-    if (frame_ctrl_data &&
-       frame_ctrl_data->ctrl_param.type != CAM_INTF_META_STREAM_ID)
-       frame_ctrl_data = mct_queue_pop_head(parm_q);
+    frame_ctrl_data = mct_queue_pop_head(parm_q);
     pthread_mutex_unlock(parm_q_lock);
 
     if (!frame_ctrl_data)
@@ -3228,43 +3208,6 @@ static int iface_restore_hal_param(iface_t *iface, iface_session_t *session,
       rc |= iface_set_hal_param(iface, frame_ctrl_data->iface_sink_port,
         session, frame_ctrl_data->stream_id,
         &frame_ctrl_data->ctrl_param, frame_id);
-        if (session->session_resource.isp_id_mask & (1 << VFE0)) {
-           axi_hw =
-              (iface_axi_hw_t *)iface->isp_axi_data.axi_data[VFE0].axi_hw_ops->ctrl;
-        }
-        if (session->session_resource.isp_id_mask & (1 << VFE1) && !session->dual_isp_sync) {
-           axi_hw =
-             (iface_axi_hw_t *)iface->isp_axi_data.axi_data[VFE1].axi_hw_ops->ctrl;
-        }
-        if ((axi_hw != NULL) && axi_hw->kstate_ptr.isp_kstate_ptr) {
-           drop_reconfig = axi_hw->kstate_ptr.isp_kstate_ptr->drop_reconfig;
-        }
-        /* if the request_frame is sucess drop_reconfig will be zero
-         * so go ahead and delete the entry in param_q.
-         * In case request_frame failure, kernel driver would set
-         * drop_reconfig flag to indicate request again on next sof.
-         * To handle this we should avoid deleting the request entry in
-         * the param_q and adjust the entry to next sof. Store the flag
-         * in session structure, actual adjust is done in next control sof.
-         */
-        if (frame_ctrl_data->ctrl_param.type == CAM_INTF_META_STREAM_ID) {
-           if ((drop_reconfig == 0) || (frame_id == 0)) {
-              pthread_mutex_lock(parm_q_lock);
-              temp = mct_queue_pop_head(parm_q);
-              pthread_mutex_unlock(parm_q_lock);
-              if (frame_ctrl_data->ctrl_param.parm_data) {
-                  free(frame_ctrl_data->ctrl_param.parm_data);
-                  frame_ctrl_data->ctrl_param.parm_data = NULL;
-              }
-              free(frame_ctrl_data);
-              frame_ctrl_data = NULL;
-           }
-           else {
-              IFACE_HIGH("drop_reconfig set from kernel, keep the settings\n");
-              session->drop_reconfig = drop_reconfig;
-              break;
-           }
-        }
     } else if (frame_ctrl_data->type == IFACE_PARAM_Q_REPORT_METADATA) {
       if (frame_ctrl_data->iface_metadata.type == MCT_BUS_MSG_FRAME_DROP) {
         rc |= iface_util_post_bus_msg(session, frame_ctrl_data->iface_metadata.type,
@@ -3276,14 +3219,8 @@ static int iface_restore_hal_param(iface_t *iface, iface_session_t *session,
           sizeof(frame_ctrl_data->iface_metadata));
       }
     }
-    if ((frame_ctrl_data != NULL) && frame_ctrl_data->ctrl_param.type != CAM_INTF_META_STREAM_ID) {
-       if (frame_ctrl_data->ctrl_param.parm_data) {
-          free(frame_ctrl_data->ctrl_param.parm_data);
-          frame_ctrl_data->ctrl_param.parm_data = NULL;
-       }
-       free(frame_ctrl_data);
-       frame_ctrl_data = NULL;
-    }
+    free(frame_ctrl_data->ctrl_param.parm_data);
+    free(frame_ctrl_data);
   }
 
   return rc;
@@ -3425,9 +3362,6 @@ int iface_handle_control_sof(
 {
   uint32_t                    q_idx;
   int                         rc = 0;
-  uint32_t            skip_frame_id;
-  uint32_t            frame_skip_num;
-  mct_bus_msg_isp_sof_t       *sof_event = NULL;
 
   if (!session) {
     CDBG_ERROR("%s: cannot find session \n", __func__);
@@ -3436,36 +3370,6 @@ int iface_handle_control_sof(
 
   q_idx = ((event->u.ctrl_event.current_frame_id + IFACE_APPLY_DELAY) %
     IFACE_FRAME_CTRL_SIZE);
-
-  if (session->hal_version == CAM_HAL_V3) {
-    /*Assign here the offset sent by MCT_SOF*/
-    sof_event =
-      (mct_bus_msg_isp_sof_t *)event->u.ctrl_event.control_event_data;
-    if (!sof_event) {
-      CDBG_ERROR("failed: sof_event %p", sof_event);
-      return FALSE;
-    }
-    skip_frame_id = event->u.ctrl_event.current_frame_id;
-    frame_skip_num = sof_event->tardy;
-    if (frame_skip_num > 0) {
-      IFACE_HIGH("skip sent by MCT: %d skip_frame_id: %d \
-        q_idx: %d max_apply_delay: %d \n", sof_event->tardy,
-        skip_frame_id, q_idx, session->max_apply_delay);
-      /* if tardy is set we shift the current request to next sof.
-       * during drop_reconfig case we also need to shift previous
-       * request to current frame.
-       */
-      rc = iface_util_adjust_paramq(iface, session, stream_id,
-        skip_frame_id - session->drop_reconfig, frame_skip_num);
-      if (rc < 0) {
-        CDBG_ERROR("%s:%d failed: iface_util_handle_frame_skip_event\n",
-          __func__, __LINE__);
-        return -1;
-      }
-       session->drop_reconfig = 0;
-	   session->dual_cam_drop = 0;
-    }
-  }
 
   rc = iface_restore_hal_param(iface, session, session->parm_q[q_idx],
     &session->parm_q_lock[q_idx], event->u.ctrl_event.current_frame_id);

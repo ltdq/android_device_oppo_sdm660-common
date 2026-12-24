@@ -1,4 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 soong_namespace {
+    imports: [
+        "hardware/qcom-caf/sdm660",
+        "vendor/qcom/opensource/commonsys-intf/display",
+        "vendor/qcom/opensource/display",
+    ],
 }

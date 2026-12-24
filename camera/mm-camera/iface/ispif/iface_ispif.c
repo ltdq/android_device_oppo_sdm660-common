@@ -840,7 +840,9 @@ int32_t iface_ispif_streamoff(iface_t *iface, iface_session_t *session,
       }
     }
 
-    if (total_cnt != 0) {
+    char slow_shutter[PROPERTY_VALUE_MAX];
+    property_get("oppo.cam.slow_shutter", slow_shutter, "false");
+    if (total_cnt != 0 && strcmp(slow_shutter, "true") != 0) {
       cfg_cmd->cfg_type = ISPIF_STOP_FRAME_BOUNDARY;
       *stop_cmd = STOP_STREAM;
     } else {

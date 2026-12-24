@@ -11,7 +11,7 @@
 #include "mct_module.h"
 #include "cam_intf.h"
 #include "mct_event.h"
-
+#include "r11_abi.h"
 
 # if 0
 #define MCT_ST_STATE(stream)         (MCT_STREAM_CAST(stream)->current_state)
@@ -103,10 +103,9 @@ typedef struct _mct_stream_info_t {
   mct_list_t *img_buffer_list;
 
   /* Stream buffer parameters */
-  cam_stream_parm_buffer_t parm_buf;
-
-  cam_pp_feature_config_t pp_config;
-  cam_stream_reproc_config_t reprocess_config;
+  uint8_t parm_buf[MM_CAMERA_OPPO_STREAM_PARM_SIZE];
+  struct r11_pp_config pp_config;
+  struct r11_reprocess_config reprocess_config;
   int num_bufs;
 
   mct_stream_status_t status;
@@ -123,7 +122,6 @@ typedef struct _mct_stream_info_t {
   cam_is_type_t is_type;
   uint8_t dis_enable;
   cam_stream_secure_t is_secure;
-  cam_stream_secure_mode_t secure_mode;
   cam_perf_mode_t perf_mode;
   boolean bayerdata;
 

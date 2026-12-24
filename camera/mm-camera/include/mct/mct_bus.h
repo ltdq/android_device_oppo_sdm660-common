@@ -16,7 +16,6 @@
 #include "mct_queue.h"
 #include "mct_event_stats.h"
 #include "mct_event.h"
-#include "mct_refcount.h"
 
 #define MCT_BUS_DEFAULT_SOF_TIMEOUT 5 /* Default SOF timeout duration in sec */
 
@@ -156,7 +155,7 @@ typedef enum {
   MCT_BUS_MSG_BUF_DIVERT_INFO,
   MCT_BUS_MSG_SET_CDS, /* int32_t */
   MCT_BUS_MSG_SET_ISP_LPM_INFO,
-  MCT_BUS_MSG_ISP_RD_DONE, /* mct_bus_msg_isp_rd_done */
+  MCT_BUS_MSG_ISP_RD_DONE = 0x7a,
   MCT_BUS_MSG_SET_IMG_DYN_FEAT,
   MCT_BUS_MSG_FACE_INFO_FACE_LANDMARKS,
   MCT_BUS_MSG_FACE_INFO_BLINK,
@@ -285,7 +284,6 @@ typedef struct {
 }__attribute__((packed, aligned(8)))isp_meta_t;
 
 typedef struct _isp_kstate_ptr_t {
-  mct_refcount_t refc;
   struct isp_kstate *isp_kstate_ptr;
 } isp_kstate_ptr_t;
 
@@ -298,11 +296,7 @@ typedef struct _mct_bus_msg_isp_sof {
   uint32_t prev_sent_streamids[MAX_STREAMS_NUM];
   int32_t skip_meta;
   uint32_t frame_src; /* enum msm_vfe_input_src */
-  isp_kstate_ptr_t *kstate_ptr;
-  int tardy;
-  uint8_t regs_not_updated;
-  uint32_t remap_start_id;
-  uint64_t nano_timestamp;
+  uint32_t reserved;
 } mct_bus_msg_isp_sof_t;
 
 typedef struct __mct_bus_msg_meta_valid {

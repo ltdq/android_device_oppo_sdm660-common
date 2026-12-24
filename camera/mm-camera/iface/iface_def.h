@@ -8,9 +8,7 @@ Qualcomm Technologies Proprietary and Confidential.
 #include <media/msmb_isp.h>
 #include <media/msmb_ispif.h>
 #include "modules.h"
-#if TARGET_ION_ABI_VERSION >= 2
-#include <ion/ion.h>
-#endif
+#include "camera_buffers.h"
 #define CDBG_DUMP(fmt, args...) do{}while(0)
 
 #define SEM_WAIT_TIME(sem_ptr, timeout_ptr, ns, rc) \
@@ -170,8 +168,6 @@ typedef enum {
   IFACE_LOGS_MAX
 }iface_loglevel_t;
 
-volatile iface_loglevel_t g_ifaceloglevel;
-
 typedef struct {
   cam_format_t fmt;   /* image format */
   cam_dimension_t dim;   /* hw stream width and height*/
@@ -292,17 +288,7 @@ typedef struct {
 
 
 
-typedef struct {
-  void *vaddr;
-  int fd;
-  struct v4l2_buffer buffer;
-  struct v4l2_plane planes[VIDEO_MAX_PLANES];
-  unsigned long addr[VIDEO_MAX_PLANES];
-  struct ion_allocation_data ion_alloc[VIDEO_MAX_PLANES];
-  struct ion_fd_data fd_data[VIDEO_MAX_PLANES];
-  int cached;
-  boolean is_reg; /*flag to indicate buffer is already registered with kernel*/
-} iface_frame_buffer_t;
+typedef struct camera_frame_buffer iface_frame_buffer_t;
 
 #ifdef _ANDROID_
   #undef LOG_NIDEBUG

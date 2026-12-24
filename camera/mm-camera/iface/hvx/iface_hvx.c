@@ -415,107 +415,107 @@ static int32_t iface_hvx_get_bayer_format(cam_format_t fmt,
   }
 
   switch (fmt) {
-  case CAM_FORMAT_BAYER_MIPI_RAW_8BPP_GBRG:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_8BPP_GBRG):
     *bayer_format = HVX_STUB_BAYER_GBRG;
     *bits_per_pixel = 8;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_10BPP_GBRG:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_10BPP_GBRG):
     *bayer_format = HVX_STUB_BAYER_GBRG;
     *bits_per_pixel = 10;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_12BPP_GBRG:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_12BPP_GBRG):
     *bayer_format = HVX_STUB_BAYER_GBRG;
     *bits_per_pixel = 12;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_14BPP_GBRG:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_14BPP_GBRG):
     *bayer_format = HVX_STUB_BAYER_GBRG;
     *bits_per_pixel = 14;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_8BPP_GRBG:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_8BPP_GRBG):
     *bayer_format = HVX_STUB_BAYER_GRBG;
     *bits_per_pixel = 8;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_10BPP_GRBG:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_10BPP_GRBG):
     *bayer_format = HVX_STUB_BAYER_GRBG;
     *bits_per_pixel = 10;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_12BPP_GRBG:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_12BPP_GRBG):
     *bayer_format = HVX_STUB_BAYER_GRBG;
     *bits_per_pixel = 12;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_14BPP_GRBG:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_14BPP_GRBG):
     *bayer_format = HVX_STUB_BAYER_GRBG;
     *bits_per_pixel = 14;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_8BPP_RGGB:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_8BPP_RGGB):
     *bayer_format = HVX_STUB_BAYER_RGGB;
     *bits_per_pixel = 8;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_10BPP_RGGB:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_10BPP_RGGB):
     *bayer_format = HVX_STUB_BAYER_RGGB;
     *bits_per_pixel = 10;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_12BPP_RGGB:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_12BPP_RGGB):
     *bayer_format = HVX_STUB_BAYER_RGGB;
     *bits_per_pixel = 12;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_14BPP_RGGB:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_14BPP_RGGB):
     *bayer_format = HVX_STUB_BAYER_RGGB;
     *bits_per_pixel = 14;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_8BPP_BGGR:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_8BPP_BGGR):
     *bayer_format = HVX_STUB_BAYER_BGGR;
     *bits_per_pixel = 8;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_10BPP_BGGR:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_10BPP_BGGR):
     *bayer_format = HVX_STUB_BAYER_BGGR;
     *bits_per_pixel = 10;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_12BPP_BGGR:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_12BPP_BGGR):
     *bayer_format = HVX_STUB_BAYER_BGGR;
     *bits_per_pixel = 12;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_14BPP_BGGR:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_14BPP_BGGR):
     *bayer_format = HVX_STUB_BAYER_BGGR;
     *bits_per_pixel = 14;
     break;
 
-  case CAM_FORMAT_YUV_RAW_8BIT_YUYV:
+  case R11_FORMAT(CAM_FORMAT_YUV_RAW_8BIT_YUYV):
     *bayer_format = HVX_STUB_BAYER_YUYV;
     *bits_per_pixel = 14;
     break;
 
-  case CAM_FORMAT_YUV_RAW_8BIT_YVYU:
+  case R11_FORMAT(CAM_FORMAT_YUV_RAW_8BIT_YVYU):
     *bayer_format = HVX_STUB_BAYER_YVYU;
     *bits_per_pixel = 14;
     break;
 
-  case CAM_FORMAT_YUV_RAW_8BIT_UYVY:
+  case R11_FORMAT(CAM_FORMAT_YUV_RAW_8BIT_UYVY):
     *bayer_format = HVX_STUB_BAYER_UYVY;
     *bits_per_pixel = 14;
     break;
 
-  case CAM_FORMAT_YUV_RAW_8BIT_VYUY:
+  case R11_FORMAT(CAM_FORMAT_YUV_RAW_8BIT_VYUY):
     *bayer_format = HVX_STUB_BAYER_VYUY;
     *bits_per_pixel = 14;
     break;
 
-  case CAM_FORMAT_BAYER_MIPI_RAW_10BPP_GREY:
+  case R11_FORMAT(CAM_FORMAT_BAYER_MIPI_RAW_10BPP_GREY):
     *bayer_format = HVX_STUB_BAYER_GRBG;
     *bits_per_pixel = 10;
     break;

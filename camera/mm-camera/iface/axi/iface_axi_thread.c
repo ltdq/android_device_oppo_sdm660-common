@@ -263,16 +263,6 @@ static void *iface_sem_thread_main(void *data)
 
   return NULL;
 }
-void iface_unmap_kptr(void *ptr)
-{
-  int rc;
-  isp_kstate_ptr_t *p = (isp_kstate_ptr_t *)ptr;
-
-  rc = munmap(p->isp_kstate_ptr, PAGE_SIZE);
-  if (rc) {
-    CDBG_ERROR("munmap failed %s", strerror(errno));
-  }
-}
 /** iface_thread_start
  *
  * DESCRIPTION:
@@ -305,19 +295,17 @@ int iface_thread_start(iface_thread_t *thread_data, void *hw_ptr, int poll_fd)
   pthread_mutex_init(&thread_data->busy_mutex, NULL);
   sem_init(&thread_data->sig_sem, 0, 0);
   axi_hw->kstate_ptr.isp_kstate_ptr =
-    mmap(NULL, PAGE_SIZE, PROT_READ | PROT_WRITE,
+    mmap(NULL, getpagesize(), PROT_READ | PROT_WRITE,
       MAP_SHARED, poll_fd, 0);
   if (axi_hw->kstate_ptr.isp_kstate_ptr == MAP_FAILED) {
     CDBG_ERROR("%s: Mapping Failed\n", __func__);
     axi_hw->kstate_ptr.isp_kstate_ptr = NULL;
-  } else {
-    MCT_REFCOUNT_INIT_VAL(&(axi_hw->kstate_ptr), refc, 1, iface_unmap_kptr);
   }
 
   rc = pthread_create(&thread_data->pid, NULL,
     iface_thread_main_loop, (void *)thread_data);
-  pthread_setname_np(thread_data->pid, "CAM_iface_poll");
-  if(!rc) {
+  if (!rc) {
+    pthread_setname_np(thread_data->pid, "CAM_iface_poll");
     sem_wait(&thread_data->sig_sem);
   } else {
     CDBG_ERROR("%s: pthread_creat error = %d\n",

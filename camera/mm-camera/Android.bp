@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: Apache-2.0
+
+license {
+    name: "oppo_mm_camera_qti_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["legacy_proprietary"],
+}
+
+// Keep the C.19 MCT definitions private. Their wire values differ from
+// the native QCamera2 enums used on the other side of the interface.
+cc_library_headers {
+    name: "oppo_mm_camera_headers",
+    vendor: true,
+    visibility: [":__subpackages__"],
+    licenses: ["oppo_mm_camera_qti_license"],
+    export_include_dirs: [
+        "include",
+        "include/mct",
+        "include/modules",
+        "include/hvx",
+        "include/sensor",
+        "include/sensor/0310",
+    ],
+}
+
+cc_test {
+    name: "oppo_camera_buffers_test",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: [
+        "iface/iface_native_buffer.c",
+        "pp_buf_mgr/pp_native_buffer.c",
+        "tests/camera_buffers_test.c",
+    ],
+    local_include_dirs: ["iface", "pp_buf_mgr"],
+    static_libs: ["liboppo_camera_buffers"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    ldflags: ["-Wl,--wrap=ioctl"],
+    gtest: false,
+    stl: "none",
+}

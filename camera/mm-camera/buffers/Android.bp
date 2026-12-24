@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_static {
+    name: "liboppo_camera_buffers",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["camera_buffers.c"],
+    export_include_dirs: ["."],
+    header_libs: ["oppo_camera_headers"],
+    export_header_lib_headers: ["oppo_camera_headers"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    stl: "none",
+}

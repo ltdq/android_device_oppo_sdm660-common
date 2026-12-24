@@ -1016,22 +1016,22 @@ static boolean port_iface_check_caps_reserve_func(mct_port_t *port,
 
   if(port->direction == MCT_PORT_SRC) {
     switch(reserving_iface_port->u.src_port.caps.sensor_cap.sensor_cid_ch[0].fmt) {
-      case CAM_FORMAT_YUV_RAW_8BIT_YUYV: {
+      case R11_FORMAT(CAM_FORMAT_YUV_RAW_8BIT_YUYV): {
         port->caps.u.frame.format_flag = MCT_PORT_CAP_FORMAT_YCBCR |
             MCT_PORT_CAP_FORMAT_YCBYCR;
       }
         break;
-      case CAM_FORMAT_YUV_RAW_8BIT_YVYU: {
+      case R11_FORMAT(CAM_FORMAT_YUV_RAW_8BIT_YVYU): {
         port->caps.u.frame.format_flag = MCT_PORT_CAP_FORMAT_YCBCR |
             MCT_PORT_CAP_FORMAT_YCRYCB;
       }
         break;
-      case CAM_FORMAT_YUV_RAW_8BIT_UYVY: {
+      case R11_FORMAT(CAM_FORMAT_YUV_RAW_8BIT_UYVY): {
         port->caps.u.frame.format_flag = MCT_PORT_CAP_FORMAT_YCBCR |
             MCT_PORT_CAP_FORMAT_CBYCRY;
       }
         break;
-      case CAM_FORMAT_YUV_RAW_8BIT_VYUY: {
+      case R11_FORMAT(CAM_FORMAT_YUV_RAW_8BIT_VYUY): {
         port->caps.u.frame.format_flag = MCT_PORT_CAP_FORMAT_YCBCR |
             MCT_PORT_CAP_FORMAT_CRYCBY;
       }

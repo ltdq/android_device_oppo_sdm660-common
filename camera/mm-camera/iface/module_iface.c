@@ -98,16 +98,13 @@ static boolean  module_iface_query_mod_func(
   void         *buf __unused,
   unsigned int sessionid __unused)
 {
-  mct_pipeline_cap_t     *cap_buf;
-  mct_pipeline_common_cap_t *common_cap;
+  struct r11_pipeline_cap *common_cap = buf;
 
   if (!buf || !module) {
     CDBG_ERROR("failed buf %p module %p", buf, module);
     return FALSE;
   }
 
-  cap_buf = (mct_pipeline_cap_t *)buf;
-  common_cap = &(cap_buf->common_cap);
   common_cap->plane_padding = mct_util_calculate_lcm(
     common_cap->plane_padding, CAM_PAD_TO_32);
   CDBG("%s: PADDING common_cap->plane_padding %d", __func__,

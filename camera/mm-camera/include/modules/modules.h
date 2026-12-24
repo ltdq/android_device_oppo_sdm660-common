@@ -400,7 +400,6 @@ typedef struct {
   uint16_t                  num_frames_skip;
   float                     max_gain;
   uint32_t                  max_linecount;
-  uint32_t                  min_linecount;
   uint32_t                  vt_pixel_clk;
   uint32_t                  ll_pck;
   uint32_t                  fl_lines;
@@ -441,7 +440,6 @@ typedef struct {
   uint32_t                  max_line_cnt[MAX_VIDEO_HDR_FRAMES];
   boolean                   is_stereo_config;
   sensor_pack_mode_info_t   pack_mode_override;
-  uint32_t                  is_depth_sensor;
 } sensor_out_info_t;
 
 typedef enum {

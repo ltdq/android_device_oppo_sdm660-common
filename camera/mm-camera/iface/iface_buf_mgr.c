@@ -11,9 +11,6 @@ Confidential and Proprietary - Qualcomm Technologies, Inc.
 #include <cutils/properties.h>
 #endif
 
-#ifdef TARGET_ION_ABI_VERSION
-#include <linux/dma-buf.h>
-#endif
 
 #define IFACE_BUFQ_HANDLE_SHIFT 16
 #define IFACE_BUFQ_INDEX(handle) ((handle) & 0xFFFF)
@@ -35,287 +32,17 @@ typedef struct {
   uint32_t bufq_handle;
 } find_map_buf_t;
 
-/** iface_do_mmap_ion
- *
- * DESCRIPTION:
- *
- **/
-static boolean iface_do_mmap_ion(int ion_fd, struct ion_allocation_data *alloc,
-  struct ion_fd_data *ion_info_fd, int *mapFd, void **map_addr)
-{
-  void *ret; /* returned virtual address */
-  int rc = 0;
-  unsigned int flags = 0;
-  int map_fd = -1;
-  struct ion_handle_data handle_data;
-
-  *map_addr = NULL;
-  /* to make it page size aligned */
-  alloc->len = (alloc->len + 4095) & (~4095);
-#ifndef TARGET_ION_ABI_VERSION
-  rc = ioctl(ion_fd, ION_IOC_ALLOC, alloc);
-#else
-   rc = ion_alloc_fd(ion_fd, alloc->len, alloc->align, alloc->heap_id_mask,
-                      alloc->flags, &map_fd);
-  *mapFd = map_fd;
-#endif//TARGET_ION_ABI_VERSION endif
-  if (rc < 0) {
-    CDBG_ERROR("%s: ION allocation failed %s\n", __func__, strerror(errno));
-    goto ION_ALLOC_FAILED;
-  }
-#ifndef TARGET_ION_ABI_VERSION
-  ion_info_fd->handle = alloc->handle;
-  rc = ioctl(ion_fd, ION_IOC_SHARE, ion_info_fd);
-  if (rc < 0) {
-    CDBG_ERROR("ION map failed %s\n", strerror(errno));
-    goto ION_MAP_FAILED;
-  }
-  *mapFd = ion_info_fd->fd;
-
-#else
-  ion_info_fd->fd = map_fd;
-#endif//TARGET_ION_ABI_VERSION endif
-  if (alloc->heap_id_mask == ION_HEAP(ION_SECURE_DISPLAY_HEAP_ID))
-    return TRUE;
-
-  ret = mmap(NULL,
-    alloc->len,
-    PROT_READ  | PROT_WRITE,
-    MAP_SHARED,
-    *mapFd,
-    0);
-
-  if (ret == MAP_FAILED) {
-    CDBG_ERROR("ION_MMAP_FAILED: %s (%d)\n", strerror(errno), errno);
-    goto ION_MAP_FAILED;
-  }
-
-  *map_addr = ret;
-  return TRUE;
-
-ION_MAP_FAILED:
-#ifndef TARGET_ION_ABI_VERSION
-  handle_data.handle = ion_info_fd->handle;
-  ioctl(ion_fd, ION_IOC_FREE, &handle_data);
-#endif
-ION_ALLOC_FAILED:
-  return FALSE;
-}
-
-/** iface_do_munmap_ion
- *
- * DESCRIPTION:
- *
- **/
-static int iface_do_munmap_ion (int ion_fd, struct ion_fd_data *ion_info_fd,
-  void *addr, size_t size)
-{
-  int rc = 0;
-  rc = munmap(addr, size);
-#ifndef TARGET_ION_ABI_VERSION
-  close(ion_info_fd->fd);
-
-  struct ion_handle_data handle_data;
-  handle_data.handle = ion_info_fd->handle;
-  ioctl(ion_fd, ION_IOC_FREE, &handle_data);
-#else
-  close(ion_info_fd->fd);
-  (void) ion_fd;
-#endif
-  return rc;
-}
-
-/** iface_init_native_buffer
- *
- *  @adsp_heap: Flag to indicate whether adsp heap needs to be
- *               used
- * DESCRIPTION:
- *
- **/
-int iface_init_native_buffer(iface_frame_buffer_t *buf, int buf_idx,
-  int ion_fd, cam_frame_len_offset_t *len_offset, int cached,
-  uint8_t adsp_heap, enum smmu_attach_mode security_mode)
-{
-  int current_fd = -1;
-  uint32_t i;
-  unsigned long current_addr = 0;
-  uint32_t accumu_addr = 0;
-
-  memset(buf, 0, sizeof(iface_frame_buffer_t));
-  buf->buffer.m.planes = &buf->planes[0];
-
-  /* now we only use contigous memory.
-   * We could use per plane memory */
-  buf->ion_alloc[0].len = len_offset->frame_len;
-
-  CDBG("%s:%d Allocate buffer with len 0x%x\n",
-       __func__, __LINE__, buf->ion_alloc[0].len);
-
-  /*page table 4K allign*/
-  CDBG("%s:%d] Heap type adsp %d security mode %d",
-        __func__, __LINE__, adsp_heap, security_mode);
-  if (security_mode == SECURE_MODE) {
-    buf->ion_alloc[0].heap_id_mask = ION_HEAP(ION_SECURE_DISPLAY_HEAP_ID);
-    buf->ion_alloc[0].flags = (ION_FLAG_SECURE | ION_FLAG_CP_CAMERA);
-    /* 2MB align */
-    buf->ion_alloc[0].align = 0x200000;
-#ifdef SECURE_SLAVE_MODE
-  } else if (security_mode == SECURE_SLAVE_MODE) {
-    buf->ion_alloc[0].heap_id_mask = ION_HEAP(ION_CP_MM_HEAP_ID);
-    buf->ion_alloc[0].flags = (ION_FLAG_SECURE | ION_FLAG_CP_CAMERA);
-    /* 2MB align */
-    buf->ion_alloc[0].align = 0x200000;
-#endif
-  } else {
-    buf->ion_alloc[0].heap_id_mask = adsp_heap ?
-      ION_HEAP(ION_ADSP_HEAP_ID) : ION_HEAP(ION_SYSTEM_HEAP_ID);
-    buf->ion_alloc[0].flags = ION_FLAG_CACHED;
-    buf->ion_alloc[0].align = 4096;
-  }
-  if (iface_do_mmap_ion(ion_fd,
-    &(buf->ion_alloc[0]), &(buf->fd_data[0]), &current_fd,
-    &buf->vaddr) == FALSE) {
-    CDBG_ERROR("%s: ION allocation no mem\n", __func__);
-    return -1;
-  }
-  current_addr = (unsigned long)buf->vaddr;
-
-  for (i = 0; i < len_offset->num_planes; i++) {
-    buf->buffer.m.planes[i].m.userptr = current_fd;
-    buf->buffer.m.planes[i].data_offset = len_offset->mp[i].offset;
-    buf->buffer.m.planes[i].length = len_offset->mp[i].len;
-    if (security_mode == SECURE_MODE)
-      buf->addr[i] = 0;
-    else
-      buf->addr[i] = current_addr + accumu_addr;
-    accumu_addr += buf->buffer.m.planes[i].length;
-  }
-
-  buf->buffer.length = len_offset->num_planes;
-  buf->buffer.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
-  buf->buffer.index = buf_idx;
-  buf->buffer.memory = V4L2_MEMORY_USERPTR;
-  buf->fd = current_fd;
-  if (security_mode == SECURE_MODE
-#ifdef SECURE_SLAVE_MODE
-  || security_mode == SECURE_SLAVE_MODE
-#endif
-    )
-    buf->cached = 0;
-  else
-    buf->cached = cached;
-  return 0;
-}
-
 int iface_do_cache_inv(uint32_t bufq_handle,
   iface_buf_mgr_t* buf_mgr, int ion_fd, uint32_t buf_idx,
   uint32_t buffer_access)
 {
 
   iface_bufq_t *bufq = IFACE_GET_BUFQ(buf_mgr, bufq_handle);
-
+  if (!bufq || buf_idx >= IFACE_MAX_IMG_BUF)
+    return -EINVAL;
   return iface_do_cache_inv_ion(ion_fd,
     &bufq->image_bufs[buf_idx],
     buffer_access & CPU_HAS_WRITTEN);
-}
-
-/** iface_do_cache_inv_ion
- *
- * DESCRIPTION:
- *
- **/
-int iface_do_cache_inv_ion(int ion_fd, iface_frame_buffer_t *image_buf,
-  uint32_t buffer_access)
-{
-  int ret = 0;
- #ifndef TARGET_ION_ABI_VERSION
-  struct ion_flush_data cache_inv_data;
-  struct ion_custom_data custom_data;
-
-  if (image_buf->vaddr == NULL) {
-    CDBG_ERROR("Invalid vaddr for cache\n");
-    return -1;
-  }
-
-  memset(&cache_inv_data, 0, sizeof(cache_inv_data));
-  memset(&custom_data, 0, sizeof(custom_data));
-  cache_inv_data.vaddr = image_buf->vaddr;
-  cache_inv_data.fd = image_buf->fd;
-  cache_inv_data.handle = image_buf->ion_alloc[0].handle;
-  cache_inv_data.length = image_buf->ion_alloc[0].len;
-  if (buffer_access == CPU_HAS_READ) {
-    custom_data.cmd = ION_IOC_INV_CACHES;
-  } else if (buffer_access == CPU_HAS_WRITTEN) {
-    custom_data.cmd = ION_IOC_CLEAN_CACHES;
-  } else if (buffer_access ==
-    (CPU_HAS_WRITTEN | CPU_HAS_READ)) {
-    custom_data.cmd = ION_IOC_CLEAN_INV_CACHES;
-  } else {
-    return ret;
-  }
-
-  custom_data.arg = (unsigned long)&cache_inv_data;
-
-  ret = ioctl(ion_fd, ION_IOC_CUSTOM, &custom_data);
-#else
-(void) ion_fd;
-  struct dma_buf_sync buf_sync_start;
-  struct dma_buf_sync buf_sync_end;
- /*  ION_IOC_INV_CACHES-->call the DMA_BUF_IOCTL_SYNC IOCT with flags DMA_BUF_SYNC_START and
-     DMA_BUF_SYNC_WRITE and then call the DMA_BUF_IOCTL_SYNC IOCT with flags DMA_BUF_SYNC_END
-     and DMA_BUF_SYNC_READ
-     ION_IOC_CLEAN_CACHES-->call the DMA_BUF_IOCTL_SYNC IOCTL with flags DMA_BUF_SYNC_START
-     and DMA_BUF_SYNC_WRITE and then call the DMA_BUF_IOCTL_SYNC IOCTL with flags DMA_BUF_SYNC_END
-     and DMA_BUF_SYNC_WRITE
-     ION_IOC_CLEAN_INV_CACHES-->call the DMA_BUF_IOCTL_SYNC IOCTL with flags DMA_BUF_SYNC_START
-     and DMA_BUF_SYNC_RW and then call the DMA_BUF_IOCTL_SYNC IOCTL with flags DMA_BUF_SYNC_END
-     and DMA_BUF_SYNC_RW
-  */
-
-  if (buffer_access == CPU_HAS_READ) {
-    buf_sync_start.flags = DMA_BUF_SYNC_START | DMA_BUF_SYNC_WRITE;
-    buf_sync_end.flags   = DMA_BUF_SYNC_END   | DMA_BUF_SYNC_READ;
-  }
-   else if (buffer_access == CPU_HAS_WRITTEN) {
-    buf_sync_start.flags = DMA_BUF_SYNC_START | DMA_BUF_SYNC_WRITE;
-    buf_sync_end.flags   = DMA_BUF_SYNC_END   | DMA_BUF_SYNC_WRITE;
-  } else if (buffer_access ==
-    (CPU_HAS_WRITTEN | CPU_HAS_READ)) {
-    buf_sync_start.flags = DMA_BUF_SYNC_START | DMA_BUF_SYNC_RW;
-    buf_sync_end.flags   = DMA_BUF_SYNC_END   | DMA_BUF_SYNC_RW;
-  } else {
-    return ret;
-  }
-    ret = ioctl(image_buf->fd, DMA_BUF_IOCTL_SYNC, &buf_sync_start.flags);
- if (ret < 0){
-       CDBG_ERROR("Failed DMA_BUF_IOCTL_SYNC start: %s\n", strerror(errno));
-}
-    ret = ioctl(image_buf->fd, DMA_BUF_IOCTL_SYNC, &buf_sync_end.flags);
- if (ret < 0){
-       CDBG_ERROR("Failed DMA_BUF_IOCTL_SYNC end: %s\n", strerror(errno));
-}
-#endif//TARGET_ION_ABI_VERSION
-  return ret;
-}
-
-/** iface_deinit_native_buffer
- *
- * DESCRIPTION:
- *
- **/
-void iface_deinit_native_buffer(iface_frame_buffer_t *buf, int ion_fd)
-{
-  int i;
-
-  if (buf->fd <= 0)
-    return;
-  for (i = 0; i < (int)buf->buffer.length; i++) {
-    if (buf->ion_alloc[i].len != 0) {
-      iface_do_munmap_ion(ion_fd, &(buf->fd_data[0]),
-        (void *)buf->addr[i], buf->ion_alloc[i].len);
-    }
-  }
-  memset(buf, 0, sizeof(iface_frame_buffer_t));
 }
 
 /** iface_generate_new_bufq_handle
@@ -377,7 +104,9 @@ static boolean iface_init_hal_buffer(void *data, void *user_data)
   find_map_buf_t *map_buf = (find_map_buf_t *)user_data;
   mct_stream_map_buf_t *img_buf = (mct_stream_map_buf_t *)data;
   struct v4l2_buffer *v4l2_buf = NULL;
-
+  if (!img_buf || !img_buf->num_planes ||
+      img_buf->num_planes > MAX_PLANES_PER_STREAM)
+    return FALSE;
   for (i = 0; i < IFACE_MAX_IMG_BUF; i++) {
     if (!map_buf->iface_map_bufs[i].buffer.m.planes) {
       idx = i;
@@ -747,10 +476,11 @@ static int iface_queue_buf_int(iface_buf_mgr_t *buf_mgr,
   uint32_t buffer_access)
 {
   int rc;
-  struct msm_isp_qbuf_info qbuf_info;
+  struct msm_isp_qbuf_info qbuf_info = {0};
   iface_bufq_t *bufq = IFACE_GET_BUFQ(buf_mgr, bufq_handle);
 
-  if (!bufq) {
+  if (!bufq || (unsigned)buf_idx >= IFACE_MAX_IMG_BUF ||
+      bufq->image_bufs[buf_idx].buffer.length > MAX_PLANES_PER_STREAM) {
     CDBG_ERROR("%s: cannot find bufq with handle 0x%x\n",
       __func__, bufq_handle);
     return -1;
@@ -1544,11 +1274,7 @@ int iface_open_buf_mgr(iface_buf_mgr_t *buf_mgr)
     pthread_mutex_unlock(&buf_mgr->mutex);
     return 0;
   }
-#ifndef TARGET_ION_ABI_VERSION
-  buf_mgr->ion_fd = open("/dev/ion", O_RDONLY | O_SYNC);
-#else
-  buf_mgr->ion_fd = ion_open();
-#endif
+  buf_mgr->ion_fd = iface_open_ion();
 
   if (buf_mgr->ion_fd < 0) {
     CDBG_ERROR("%s: ion open failed\n", __func__);
@@ -1569,15 +1295,13 @@ int iface_open_buf_mgr(iface_buf_mgr_t *buf_mgr)
 void iface_close_buf_mgr(iface_buf_mgr_t *buf_mgr)
 {
   pthread_mutex_lock(&buf_mgr->mutex);
-  if (--buf_mgr->use_cnt) {
+  if (!buf_mgr->use_cnt || --buf_mgr->use_cnt) {
     pthread_mutex_unlock(&buf_mgr->mutex);
     return;
   }
 
-  if (buf_mgr->ion_fd) {
-    close(buf_mgr->ion_fd);
-    buf_mgr->ion_fd = 0;
-  }
+  iface_close_ion(buf_mgr->ion_fd);
+  buf_mgr->ion_fd = -1;
   pthread_mutex_unlock(&buf_mgr->mutex);
 
   return;
@@ -1634,12 +1358,7 @@ void iface_deinit_buf_mgr(iface_buf_mgr_t *buf_mgr)
 void iface_close_ion(int ion_fd)
 {
 
-  if (ion_fd > 0)
-#ifndef TARGET_ION_ABI_VERSION
-    close(ion_fd);
-#else
-    ion_close(ion_fd);
-#endif //TARGET_ION_ABI_VERSION
+  if (ion_fd >= 0) close(ion_fd);
 }
 /** iface_open_ion
  *
@@ -1648,14 +1367,7 @@ void iface_close_ion(int ion_fd)
  **/
 int iface_open_ion(void)
 {
-  int fd;
-
-#ifndef TARGET_ION_ABI_VERSION
-  fd = open("/dev/ion", O_RDONLY | O_SYNC);
-#else
-  fd = ion_open();
-#endif
-return fd;
+  return open("/dev/ion", O_RDONLY | O_CLOEXEC);
 }
 
 int iface_get_current_num_buffer(iface_buf_mgr_t *buf_mgr, uint32_t bufq_handle)

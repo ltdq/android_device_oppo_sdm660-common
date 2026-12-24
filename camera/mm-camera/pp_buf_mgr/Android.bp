@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_defaults {
+    name: "oppo_pp_buf_mgr_defaults",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: [
+        "native_queue.c",
+        "pp_native_buffer.c",
+        "stream.c",
+    ],
+    header_libs: ["oppo_camera_headers"],
+    static_libs: ["liboppo_camera_buffers"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    stl: "none",
+}
+
+cc_library_shared {
+    name: "libmmcamera2_pp_buf_mgr",
+    defaults: ["oppo_pp_buf_mgr_defaults"],
+    shared_libs: ["//vendor/oppo/sdm660-common:libmmcamera2_mct"],
+    version_script: "exports.map",
+}
+
+cc_test {
+    name: "oppo_pp_buf_mgr_test",
+    defaults: ["oppo_pp_buf_mgr_defaults"],
+    srcs: ["pp_buf_mgr_test.c"],
+    ldflags: [
+        "-Wl,--wrap=open",
+        "-Wl,--wrap=__open_2",
+        "-Wl,--wrap=ioctl",
+    ],
+    gtest: false,
+}

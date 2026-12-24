@@ -17,9 +17,7 @@ Confidential and Proprietary - Qualcomm Technologies, Inc.
 #include "cam_types.h"
 #include "cam_intf.h"
 #include "iface_def.h"
-#if TARGET_ION_ABI_VERSION >=2
-#include <ion/ion.h>
-#endif
+#include "iface_native_buffer.h"
 
 #define IFACE_MAX_NUM_BUF_QUEUE 28
 
@@ -72,17 +70,9 @@ typedef struct {
   iface_bufq_t bufq[IFACE_MAX_NUM_BUF_QUEUE];
 } iface_buf_mgr_t;
 
-static int iface_do_munmap_ion (int ion_fd, struct ion_fd_data *ion_info_fd,
-  void *addr, size_t size);
-int iface_init_native_buffer(iface_frame_buffer_t *buf, int buf_idx,
-  int ion_fd, cam_frame_len_offset_t *len_offset, int cached,
-  uint8_t adsp_heap, enum smmu_attach_mode security_mode);
 int iface_do_cache_inv(uint32_t bufq_handle,
   iface_buf_mgr_t* buf_mgr, int ion_fd, uint32_t buf_idx,
   uint32_t buffer_access);
-int iface_do_cache_inv_ion(int ion_fd, iface_frame_buffer_t *image_buf,
-  uint32_t buffer_access);
-void iface_deinit_native_buffer(iface_frame_buffer_t *buf, int ion_fd);
 static int iface_generate_new_bufq_handle(iface_buf_mgr_t *buf_mgr, int index);
 static uint32_t iface_get_bufq_handle(iface_buf_mgr_t *buf_mgr);
 static void iface_free_bufq_handle(iface_buf_mgr_t *buf_mgr, iface_bufq_t *bufq);

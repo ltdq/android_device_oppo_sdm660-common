@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "liboppo_cam_props",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["camera_props.c"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    stl: "none",
+}

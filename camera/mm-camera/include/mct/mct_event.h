@@ -281,13 +281,8 @@ typedef struct {
   ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_ADJUST_FPS)                               \
   ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_PDAF_CONFIG)                              \
   ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_GET_EXPOSURE_TIME)                        \
-  ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_GET_EXPOSURE_INFO)                        \
   ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_GET_PEER_FORMAT)                          \
-  ADD_ENTRY(MCT_EVENT_MODULE_SET_OIS_READ_DATA)                               \
   ADD_ENTRY(MCT_EVENTS_MODULE_PDAF_ISP_INFO)                                  \
-  ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_GET_PEER_INFO)                            \
-  ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_CORRECT_PHASE_DIFF)                       \
-  ADD_ENTRY(MCT_EVENT_MODULE_DUALC_PHASE_CORRECTION) /* int32_t */            \
   /* query meta stream info from downstream */                                \
   ADD_ENTRY(MCT_EVENT_MODULE_IFACE_REQUEST_META_STREAM_INFO)                  \
   ADD_ENTRY(MCT_EVENT_MODULE_IFACE_REQUEST_STREAM_MAPPING_INFO)               \
@@ -321,10 +316,12 @@ typedef struct {
   ADD_ENTRY(MCT_EVENT_MODULE_POST_HDR_CURVES)                                 \
   ADD_ENTRY(MCT_EVENT_MODULE_STATS_LED_CAL_CONFIG_DATA)                       \
   ADD_ENTRY(MCT_EVENT_MODULE_STATS_FOVC_MAGNIFICATION_FACTOR_ISP)             \
-  ADD_ENTRY(MCT_EVENT_MODULE_DEPTH_LASER_CURRENT)                             \
-  ADD_ENTRY(MCT_EVENT_MODULE_DEPTH_EXPOSURE_TIME)                             \
-  ADD_ENTRY(MCT_EVENT_MODULE_ACCEL_VECTOR_UPDATE)                             \
-  ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_ROLLING_SHUTTER_SKEW)                     \
+  ADD_ENTRY(MCT_EVENT_MODULE_AF_CONTROL_AEC_EANBLE) \
+  ADD_ENTRY(MCT_EVENT_MODULE_DUAL_CAM_STREAMING) \
+  ADD_ENTRY(MCT_EVENT_MODULE_SET_EXPOSURE_INFO) \
+  ADD_ENTRY(MCT_EVENT_MODULE_STATS_GET_DISTANCE) \
+  ADD_ENTRY(MCT_EVENT_MODULE_SENSOR_ADJUST_VTS_FRAME_LENGTH) \
+  ADD_ENTRY(MCT_EVENT_MODULE_SEND_AUX_CAM_EIS_EXP_TIME) \
   ADD_ENTRY(MCT_EVENT_MODULE_MAX)                                             \
 
 typedef enum _mct_event_module_type {
@@ -381,6 +378,8 @@ typedef struct {
   ADD_ENTRY(MCT_EVENT_CONTROL_OFFLINE_METADATA)                               \
   ADD_ENTRY(MCT_EVENT_CONTROL_FLUSH_BUFFERS)                                  \
   ADD_ENTRY(MCT_EVENT_CONTROL_HW_ERROR)                                       \
+  ADD_ENTRY(MCT_EVENT_CONTROL_FAST_SNAPSHOT) \
+  ADD_ENTRY(MCT_EVENT_CONTROL_EIS_SNAPSHOT) \
   ADD_ENTRY(MCT_EVENT_CONTROL_HW_WAKEUP)                                      \
   ADD_ENTRY(MCT_EVENT_CONTROL_HW_SLEEP)                                       \
   ADD_ENTRY(MCT_EVENT_CONTROL_MASTER_INFO)                                    \

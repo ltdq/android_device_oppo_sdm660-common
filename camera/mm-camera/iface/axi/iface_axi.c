@@ -5,6 +5,7 @@ Qualcomm Technologies Proprietary and Confidential.
 #include <stdlib.h>
 #include <sys/ioctl.h>
 #include <math.h>
+#include <sys/mman.h>
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -578,22 +579,22 @@ void iface_dump_axi_plane_config(iface_axi_stream_t *stream,
     axi_request_cfg->init_frame_drop);
 
   switch (cam_format) {
-  case CAM_FORMAT_YUV_420_NV12:
-  case CAM_FORMAT_YUV_420_NV12_UBWC:
-  case CAM_FORMAT_YUV_420_NV12_VENUS:
-  case CAM_FORMAT_YUV_420_NV21_VENUS:
-  case CAM_FORMAT_YUV_420_NV21:
-  case CAM_FORMAT_YUV_420_NV21_ADRENO:
-  case CAM_FORMAT_YUV_422_NV16:
-  case CAM_FORMAT_YUV_422_NV61:
-  case CAM_FORMAT_YUV_444_NV24:
-  case CAM_FORMAT_YUV_444_NV42: {
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV12):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV12_UBWC):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV12_VENUS):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV21_VENUS):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV21):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV21_ADRENO):
+  case R11_FORMAT(CAM_FORMAT_YUV_422_NV16):
+  case R11_FORMAT(CAM_FORMAT_YUV_422_NV61):
+  case R11_FORMAT(CAM_FORMAT_YUV_444_NV24):
+  case R11_FORMAT(CAM_FORMAT_YUV_444_NV42): {
     /* two planes */
     plane_num = 2;
   }
     break;
 
-  case CAM_FORMAT_YUV_420_YV12: {
+  case R11_FORMAT(CAM_FORMAT_YUV_420_YV12): {
     /* 3 planes */
     plane_num = 3;
   }
@@ -646,22 +647,22 @@ void iface_dump_axi_update_info(iface_axi_stream_t *stream,
     stream->hw_stream_info.hw_stream_id);
 
   switch (cam_format) {
-  case CAM_FORMAT_YUV_420_NV12:
-  case CAM_FORMAT_YUV_420_NV12_UBWC:
-  case CAM_FORMAT_YUV_420_NV12_VENUS:
-  case CAM_FORMAT_YUV_420_NV21_VENUS:
-  case CAM_FORMAT_YUV_420_NV21:
-  case CAM_FORMAT_YUV_420_NV21_ADRENO:
-  case CAM_FORMAT_YUV_422_NV16:
-  case CAM_FORMAT_YUV_422_NV61:
-  case CAM_FORMAT_YUV_444_NV24:
-  case CAM_FORMAT_YUV_444_NV42: {
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV12):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV12_UBWC):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV12_VENUS):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV21_VENUS):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV21):
+  case R11_FORMAT(CAM_FORMAT_YUV_420_NV21_ADRENO):
+  case R11_FORMAT(CAM_FORMAT_YUV_422_NV16):
+  case R11_FORMAT(CAM_FORMAT_YUV_422_NV61):
+  case R11_FORMAT(CAM_FORMAT_YUV_444_NV24):
+  case R11_FORMAT(CAM_FORMAT_YUV_444_NV42): {
     /* two planes */
     plane_num = 2;
   }
     break;
 
-  case CAM_FORMAT_YUV_420_YV12: {
+  case R11_FORMAT(CAM_FORMAT_YUV_420_YV12): {
     /* 3 planes */
     plane_num = 3;
   }
@@ -2319,11 +2320,9 @@ static int iface_axi_handle_sof_event(
   int rc = 0;
 
   iface_axi_sof_event sof_event;
-  mct_bus_msg_isp_sof_t isp_sof;
-  uint32_t ksofid = 0;
+  mct_bus_msg_isp_sof_t isp_sof = {0};
   iface_t *iface = (void*)axi_hw->notify_ops->parent;
   iface_session_t *session;
-  iface_axi_hw_t *axi_hw_vfe1 = NULL;
 
   memset(&sof_event, 0, sizeof(sof_event));
 
@@ -2393,45 +2392,6 @@ static int iface_axi_handle_sof_event(
   isp_sof.timestamp = sof->timestamp;
   isp_sof.mono_timestamp = sof->mono_timestamp;
 
-  if (axi_hw->kstate_ptr.isp_kstate_ptr) {
-   /* Set the dual cam drop as zero after wake */
-   if ((session->ms_type != MS_TYPE_NONE ) && (session->lpm_enable == 0)) {
-	 if (session->cur_lpm_mode != session->prev_lpm_mode) {
-	  ((struct isp_kstate *)axi_hw->kstate_ptr.isp_kstate_ptr)->dual_cam_drop = 0;
-	    IFACE_ERR("session %x VFE%d, src %d with frame_id %d cur_lpm %d pre_lpm %d",
-	    axi_hw->intf_param[input_src].session_id, axi_hw->dev_idx, input_src,
-	    sof->frame_id,
-	    session->cur_lpm_mode,
-	     session->prev_lpm_mode);
-	 }
-   }
-    session->dual_cam_drop =
-        ((struct isp_kstate *)axi_hw->kstate_ptr.isp_kstate_ptr)->dual_cam_drop;
-  }
-
-  if (axi_hw->kstate_ptr.isp_kstate_ptr) {
-
-   if (!session->session_resource.ispif_split_info.is_split) {
-     isp_sof.kstate_ptr = &axi_hw->kstate_ptr;
-     ksofid = ((struct isp_kstate *)axi_hw->kstate_ptr.isp_kstate_ptr)->kernel_sofid;
-   } else {
-      if (session->dual_isp_sync) {
-        axi_hw_vfe1 =
-          (iface_axi_hw_t *)iface->isp_axi_data.axi_data[VFE0].axi_hw_ops->ctrl;
-      } else {
-        axi_hw_vfe1 =
-          (iface_axi_hw_t *)iface->isp_axi_data.axi_data[VFE1].axi_hw_ops->ctrl;
-      }
-      if (axi_hw_vfe1->kstate_ptr.isp_kstate_ptr) {
-         isp_sof.kstate_ptr = &axi_hw_vfe1->kstate_ptr;
-         ksofid = ((struct isp_kstate *)axi_hw_vfe1->kstate_ptr.isp_kstate_ptr)->kernel_sofid;
-      }
-   }
-  } else {
-    isp_sof.kstate_ptr = NULL;
-    ksofid = 0;
-  }
-  isp_sof.regs_not_updated = sof->u.sof_info.regs_not_updated;
 
   IFACE_ERR("Event SOF session %x VFE%d, src %d with frame_id %d ts: %lld",
        axi_hw->intf_param[input_src].session_id, axi_hw->dev_idx, input_src,
@@ -2441,7 +2401,6 @@ static int iface_axi_handle_sof_event(
 
   ATRACE_BEGIN_SNPRINTF(32, "Iface_axi_SOF_frame:%d", sof->frame_id);
 
-  isp_sof.nano_timestamp = session->nano_timestamp;
   rc = axi_hw->notify_ops->notify(
       (void*)axi_hw->notify_ops->parent, axi_hw->dev_idx,
       axi_hw->intf_param[input_src].session_id, IFACE_AXI_NOTIFY_CAMIF_SOF,
@@ -3078,14 +3037,9 @@ static int iface_axi_destroy_thread(iface_thread_t *thread)
 {
   int len;
   uint32_t cmd = IFACE_THREAD_CMD_DESTROY;
-  iface_axi_hw_t *axi_hw;
-
-  axi_hw = (iface_axi_hw_t *)thread->hw_ptr;
 
   pthread_mutex_lock(&thread->cmd_mutex);
 
-  if (axi_hw->kstate_ptr.isp_kstate_ptr)
-    MCT_REFCOUNT_PUT(&axi_hw->kstate_ptr, refc);
 
   if (thread->return_code == -EPIPE) {
     CDBG_ERROR("%s: Pipe read error\n", __func__);
@@ -3128,7 +3082,8 @@ int iface_axi_destroy(void *ctrl)
     return 0;
   }
   axi_hw = (iface_axi_hw_t *)ctrl;
-
+  if (axi_hw->kstate_ptr.isp_kstate_ptr)
+    munmap(axi_hw->kstate_ptr.isp_kstate_ptr, getpagesize());
   if (axi_hw->fd > 0) {
     close(axi_hw->fd);
     axi_hw->fd = 0;

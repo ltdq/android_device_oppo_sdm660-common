@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "liboppo_imglib_ion",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: ["imglib_ion.c"],
+    header_libs: ["generated_kernel_headers"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    stl: "none",
+}
+
+cc_test {
+    name: "oppo_imglib_ion_test",
+    vendor: true,
+    compile_multilib: "32",
+    srcs: [
+        "imglib_ion.c",
+        "imglib_ion_test.c",
+    ],
+    header_libs: ["generated_kernel_headers"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+    ldflags: ["-Wl,--wrap=ioctl"],
+    gtest: false,
+    stl: "none",
+}

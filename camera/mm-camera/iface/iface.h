@@ -167,7 +167,7 @@ typedef struct {
   iface_notify_ops_t notify_ops;
   int ref_cnt;
   int fd;
-  uint32_t interface_clk_request[IFACE_INTF_MAX];;
+  uint32_t interface_clk_request[IFACE_INTF_MAX];
   pthread_mutex_t mutex;
 } iface_axi_t;
 

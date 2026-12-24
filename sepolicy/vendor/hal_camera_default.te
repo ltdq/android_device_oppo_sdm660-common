@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# The camera provider hosts the sensor module and controls the flash.
+allow hal_camera_default vendor_proc_camera_sensor:file r_file_perms;
+allow hal_camera_default vendor_proc_camera_flash:file rw_file_perms;
+
+# Read the factory calibration and keep the sensor and LED data under camera.
+r_dir_file(hal_camera_default, vendor_persist_camera_calibration_file)
+allow hal_camera_default vendor_persist_camera_file:dir rw_dir_perms;
+allow hal_camera_default vendor_persist_camera_file:file create_file_perms;
+
+# Descriptor buffers use memfd_create on the 4.19 kernel.
+type hal_camera_default_tmpfs, file_type;
+tmpfs_domain(hal_camera_default)

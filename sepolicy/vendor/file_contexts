@@ -10,3 +10,4 @@
 /vendor/firmware_mnt(/.*)?                                u:object_r:vendor_firmware_file:s0
 /dev/mmcblk0rpmb                                         u:object_r:vendor_rpmb_device:s0
 /dev/block/platform/soc/c0c4000\.sdhci/by-name/ssd       u:object_r:vendor_ssd_block_device:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.usb-service\.sdm660    u:object_r:hal_usb_default_exec:s0

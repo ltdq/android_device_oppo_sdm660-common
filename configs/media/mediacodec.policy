@@ -1,0 +1,2 @@
+# The Venus encoder and decoder use eventfd for their worker threads.
+eventfd2: 1

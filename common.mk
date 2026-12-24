@@ -158,5 +158,21 @@ PRODUCT_COPY_FILES += \
 # Vibrator
 PRODUCT_PACKAGES += android.hardware.vibrator-service.legacy
 
+# Video codecs
+PRODUCT_PACKAGES += \
+    android.hardware.media.omx@1.0-service \
+    libOmxCore:32 \
+    libOmxVdec:32 \
+    libOmxVenc:32 \
+    libstagefrighthw:32
+
+PRODUCT_COPY_FILES += $(foreach codec,audio telephony video, \
+    frameworks/av/media/libstagefright/data/media_codecs_google_$(codec).xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_$(codec).xml)
+
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+    $(COMMON_PATH)/configs/media/media_codecs_performance.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance.xml \
+    $(COMMON_PATH)/configs/media/mediacodec.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy
+
 # Proprietary files
 $(call inherit-product-if-exists, $(VENDOR_PATH)/sdm660-common-vendor.mk)

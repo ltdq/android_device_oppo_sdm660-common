@@ -36,3 +36,34 @@ BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 androidboot.console=ttyMSM0 \
     service_locator.enable=1 firmware_class.path=/vendor/firmware_mnt/image
 
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
+
+# Select the SDM660 4.19 HAL family in BoardConfigQcom.mk.
+BOARD_USES_QCOM_HARDWARE := true
+TARGET_ENFORCES_QSSI := true
+
+# The ramdisk mounts separate system and vendor partitions.
+TARGET_COPY_OUT_VENDOR := vendor
+AB_OTA_UPDATER := false
+
+# Static partition ceilings shared by R11 and R11s.
+BOARD_BOOTIMAGE_PARTITION_SIZE := 67108864
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 67108864
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3481272320
+BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
+BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
+BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
+TARGET_USERIMAGES_USE_EXT4 := true
+TARGET_USERIMAGES_USE_F2FS := true
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
+BOARD_USES_METADATA_PARTITION := true
+TARGET_USES_LOGDUMP_AS_METADATA := true
+TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/init/fstab.qcom
+
+# Properties
+TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
+
+# SELinux
+include device/qcom/sepolicy_vndr/legacy-um/SEPolicy.mk
+include device/lineage/sepolicy/qcom/sepolicy.mk
+include device/lineage/sepolicy/libion/sepolicy.mk

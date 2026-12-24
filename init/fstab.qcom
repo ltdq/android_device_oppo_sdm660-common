@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# Device                      Mount point            Type  Mount options                              fs_mgr flags
+/dev/block/by-name/system     /system                ext4  ro,barrier=1                               wait,first_stage_mount
+/dev/block/by-name/vendor     /vendor                ext4  ro,barrier=1                               wait,first_stage_mount
+/dev/block/by-name/logdump    /metadata              ext4  noatime,nosuid,nodev,discard               wait,check,formattable,first_stage_mount
+/dev/block/by-name/userdata   /data                  f2fs  noatime,nosuid,nodev,discard               wait,check,formattable,latemount,quota,checkpoint=fs
+/dev/block/by-name/cache      /cache                 ext4  noatime,nosuid,nodev                       wait,check
+/dev/block/by-name/persist    /mnt/vendor/persist    ext4  noatime,nosuid,nodev                       wait,check
+/dev/block/by-name/modem      /vendor/firmware_mnt   vfat  ro,nosuid,nodev,shortname=lower,uid=0,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0 wait
+/dev/block/by-name/bluetooth  /vendor/bt_firmware    vfat  ro,nosuid,nodev,shortname=lower,uid=1002,gid=3002,dmask=227,fmask=337,context=u:object_r:bt_firmware_file:s0 wait
+/dev/block/by-name/dsp        /vendor/dsp            ext4  ro,nosuid,nodev                            wait
+/dev/block/by-name/misc       /misc                  emmc  defaults                                   defaults
+/dev/block/by-name/boot       /boot                  emmc  defaults                                   defaults
+/dev/block/by-name/recovery   /recovery              emmc  defaults                                   defaults
+/devices/platform/soc/c084000.sdhci/mmc_host*                 auto  auto  defaults     voldmanaged=sdcard1:auto
+/devices/platform/soc/a800000.ssusb/a800000.dwc3/xhci-hcd*    auto  auto  defaults     voldmanaged=usbotg:auto

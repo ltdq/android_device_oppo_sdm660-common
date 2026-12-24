@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on fs
+    mkdir /mnt/vendor/persist 0771 system system
+    mount_all /vendor/etc/fstab.qcom --early
+
+on post-fs
+    restorecon_recursive /mnt/vendor/persist
+
+on late-fs
+    mount_all /vendor/etc/fstab.qcom --late

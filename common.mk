@@ -50,6 +50,10 @@ PRODUCT_COPY_FILES += $(foreach feature,opengles.aep vulkan.compute-0 vulkan.lev
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/init/init.dsp.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.dsp.rc
 
+# Health
+PRODUCT_PACKAGES += android.hardware.health-service.example
+PRODUCT_PACKAGES += android.hardware.health-service.example_recovery
+
 # Keymaster and Gatekeeper
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \

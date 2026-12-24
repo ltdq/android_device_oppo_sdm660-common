@@ -206,6 +206,9 @@ vendor/lib64/libbtnv.so|0c74a43550b939b9496b03b3285fa950cf560c48
 # GNSS
 vendor/lib64/libloc_api_v02.so|8cf30c68e22ea12166a473df3b9b90cf8da411d4
 
+# Wi-Fi
+vendor/bin/cnss-daemon|3137d9a479fe6e363896fe77248bcb488fae2c2e|53033b254ffd7b0134acbc80fba8ade30bedf605
+
 # Fingerprint - legacy notification interfaces
 vendor/lib64/android.frameworks.fingerprintservice@1.0.so
 vendor/lib64/vendor.oppo.hardware.commondcs@1.0.so

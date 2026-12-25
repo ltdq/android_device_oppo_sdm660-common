@@ -18521,10 +18521,10 @@ int QCamera3HardwareInterface::translateToHalMetadata
     }
 
     if (frame_settings.exists(ANDROID_CONTROL_VIDEO_STABILIZATION_MODE)) {
+        // DIS is configured at stream start. Repeating it here can deadlock
+        // CPP's per-frame control queue against its stabilization lock.
         const int32_t videoStabMode = DIS_DISABLE;
-        if (ADD_SET_PARAM_ENTRY_TO_BATCH(hal_metadata, CAM_INTF_PARM_DIS_ENABLE,
-                videoStabMode) ||
-                ADD_SET_PARAM_ENTRY_TO_BATCH(hal_metadata, CAM_INTF_META_VIDEO_STAB_MODE,
+        if (ADD_SET_PARAM_ENTRY_TO_BATCH(hal_metadata, CAM_INTF_META_VIDEO_STAB_MODE,
                 videoStabMode)) {
             rc = BAD_VALUE;
         }

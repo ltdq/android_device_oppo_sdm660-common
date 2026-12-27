@@ -7,6 +7,16 @@ on init
     write /dev/cpuset/restricted/cpus 0-3
     write /dev/cpuctl/top-app/cpu.shares 2048
 
+    # The compositor uses RT threads. Power HAL restricts them to big CPUs
+    # during interaction and restores the full mask when the hint expires.
+    mkdir /dev/cpuset/sf 0755 system system
+    write /dev/cpuset/sf/mems 0
+    write /dev/cpuset/sf/cpus 0-7
+    chown system system /dev/cpuset/sf/tasks
+    chown system system /dev/cpuset/sf/cgroup.procs
+    chmod 0664 /dev/cpuset/sf/tasks
+    chmod 0664 /dev/cpuset/sf/cgroup.procs
+
     # WALT checks the down threshold against the up threshold on each write.
     write /proc/sys/kernel/sched_downmigrate 65
     write /proc/sys/kernel/sched_upmigrate 80

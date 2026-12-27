@@ -27,6 +27,33 @@
       "Values": ["0", "1", "7"],
       "DefaultIndex": 2,
       "ResetOnInit": true
+    },
+    {
+      "Name": "SchedBoost",
+      "Paths": [
+        "/dev/stune/top-app/schedtune.boost",
+        "/dev/stune/foreground/schedtune.boost"
+      ],
+      "Values": ["10", "0"],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "SchedPreferIdle",
+      "Paths": [
+        "/dev/stune/top-app/schedtune.prefer_idle",
+        "/dev/stune/foreground/schedtune.prefer_idle"
+      ],
+      "Values": ["1", "0"],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "SfCpus",
+      "Paths": ["/dev/cpuset/sf/cpus"],
+      "Values": ["4-7", "0-7"],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
     }
   ],
   "Actions": [
@@ -35,6 +62,24 @@
       "Node": "DoubleTapToWake",
       "Duration": 0,
       "Value": "1"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "SchedBoost",
+      "Duration": 900,
+      "Value": "10"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "SchedPreferIdle",
+      "Duration": 900,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "SfCpus",
+      "Duration": 900,
+      "Value": "4-7"
     },
     {
       "PowerHint": "DISPLAY_UPDATE_IMMINENT",
@@ -56,6 +101,24 @@
     },
     {
       "PowerHint": "INTERACTIVE",
+      "Node": "SchedBoost",
+      "Duration": 2500,
+      "Value": "10"
+    },
+    {
+      "PowerHint": "INTERACTIVE",
+      "Node": "SchedPreferIdle",
+      "Duration": 2500,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTIVE",
+      "Node": "SfCpus",
+      "Duration": 2500,
+      "Value": "4-7"
+    },
+    {
+      "PowerHint": "INTERACTIVE",
       "Node": "LittleClusterMin",
       "Duration": 2500,
       "Value": "1843200"
@@ -74,6 +137,24 @@
     },
     {
       "PowerHint": "INTERACTION",
+      "Node": "SchedBoost",
+      "Duration": 1500,
+      "Value": "10"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "SchedPreferIdle",
+      "Duration": 1500,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "SfCpus",
+      "Duration": 1500,
+      "Value": "4-7"
+    },
+    {
+      "PowerHint": "INTERACTION",
       "Node": "LittleClusterMin",
       "Duration": 1500,
       "Value": "1843200"
@@ -89,6 +170,24 @@
       "Node": "GpuMinPowerLevel",
       "Duration": 1500,
       "Value": "0"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "SchedBoost",
+      "Duration": 2500,
+      "Value": "10"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "SchedPreferIdle",
+      "Duration": 2500,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "SfCpus",
+      "Duration": 2500,
+      "Value": "4-7"
     },
     {
       "PowerHint": "LAUNCH",

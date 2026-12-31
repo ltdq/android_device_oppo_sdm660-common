@@ -97,13 +97,6 @@ def fixup_wlan_mac_order(_ctx, _file, file_path, **_kwargs):
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libwvhidl.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
-    (
-        'vendor/lib64/android.frameworks.fingerprintservice@1.0.so',
-        'vendor/lib64/vendor.oppo.hardware.commondcs@1.0.so',
-    ): blob_fixup()
-        .remove_needed('libhidltransport.so')
-        .remove_needed('libhwbinder.so')
-        .add_needed('libhidlbase_shim.so'),
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
         .replace_needed('liboppo_platform_hwi.so', 'liboppo_cam_props.so'),
     'vendor/lib/libmmcamera_s5k2p7sq.so': blob_fixup()

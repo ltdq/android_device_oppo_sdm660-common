@@ -1,0 +1,12 @@
+# Keymaster verifies Gatekeeper tokens when the framework resets lockout.
+hal_client_domain(hal_fingerprint_default, hal_keymaster)
+
+allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
+allow hal_fingerprint_default ion_device:chr_file rw_file_perms;
+allow hal_fingerprint_default vendor_proc_fp_id:file r_file_perms;
+allow hal_fingerprint_default vendor_proc_fp_protect:file rw_file_perms;
+allow hal_fingerprint_default vendor_goodix_fp_device:chr_file rw_file_perms;
+allow hal_fingerprint_default self:netlink_socket create_socket_perms_no_ioctl;
+allow hal_fingerprint_default vendor_sysfs_fingerprint:dir r_dir_perms;
+allow hal_fingerprint_default vendor_sysfs_fingerprint:file rw_file_perms;
+r_dir_file(hal_fingerprint_default, vendor_firmware_file)

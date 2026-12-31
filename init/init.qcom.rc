@@ -16,6 +16,8 @@ on late-fs
 on post-fs-data
     mkdir /mnt/vendor/persist/time 0700 system system
     mkdir /data/vendor/time 0700 system system
+    # Begin restoring the RTC offset before zygote starts.
+    start time_daemon
 
 service time_daemon /vendor/bin/time_daemon
     class main

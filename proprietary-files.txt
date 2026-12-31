@@ -606,6 +606,7 @@ vendor/bin/thermal-engine|fe478f3ba50a819f58cc55dc1227bc0e37d30b14
 vendor/etc/thermal-engine.conf
 
 # Time
+vendor/app/TimeService/TimeService.apk|88f7c7f4c10f53dfd69cf7828f883d3df82003e7
 vendor/bin/time_daemon|48401d7f85c87aa3e12ce7b4a969a50cbf59c293
 
 # Sensors
